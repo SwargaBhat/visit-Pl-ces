@@ -1,3 +1,4 @@
+import { GamesSection } from "@/components/games/games-section";
 import { JokeButton } from "@/components/joke-button";
 import { QuoteButton } from "@/components/quote-button";
 import { Rangoli } from "@/components/rangoli";
@@ -11,6 +12,14 @@ type ChangelogEntry = {
 
 // Newest first. Add an entry here each time you finish a milestone.
 const changelog: ChangelogEntry[] = [
+  {
+    milestone: "Extra",
+    title: "Mini games",
+    changes: [
+      "Games section at the top: Tic-tac-toe, Memory match, Rock paper scissors, Hangman, Four in a row, Snake and Kite Flight",
+      "Everything runs in the browser: no AI calls, no new dependencies",
+    ],
+  },
   {
     milestone: "M1",
     title: "Trip planner MVP",
@@ -46,6 +55,8 @@ export default function Home() {
       </div>
 
       <div className="relative w-full max-w-xl text-center">
+        <GamesSection />
+
         <p className="text-sm font-medium uppercase tracking-widest text-amber-300">
           AI Developers Workshop
         </p>

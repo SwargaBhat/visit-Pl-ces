@@ -48,7 +48,7 @@ flowchart LR
    ```bash
    npm run dev
    ```
-5. **See it.** Open [http://localhost:3000](http://localhost:3000). You should see **India Trip Planner** with the quote and joke buttons and a **Plan your trip** form.
+5. **See it.** Open [http://localhost:3000](http://localhost:3000). You should see **India Trip Planner** with a **Games** section, the quote and joke buttons and a **Plan your trip** form.
    Click **💬 Show me a quote**. A quote with **✓ Gemini is connected** means your key works.
 
 ### Put it online
@@ -114,6 +114,10 @@ ai-app-starter/
 │       ├── quote/route.ts    # POST /api/quote: quote + Gemini travel note (server only)
 │       └── joke/route.ts     # POST /api/joke: random joke from data/jokes.json
 ├── components/
+│   ├── games/                # Mini games at the top of the page (all run in the browser)
+│   │   ├── games-section.tsx #   Tabs: one game shown at a time
+│   │   └── …                 #   tic-tac-toe, memory-match, rock-paper-scissors, hangman,
+│   │                         #   four-in-a-row, snake, kite-flight
 │   ├── trip-form.tsx         # "Plan your trip" form and the itinerary (runs in the browser)
 │   ├── day-card.tsx          # One day of the itinerary
 │   ├── quote-button.tsx      # "Show me a quote" button, left (runs in the browser)
