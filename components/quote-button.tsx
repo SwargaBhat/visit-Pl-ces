@@ -5,7 +5,7 @@ import { useState } from "react";
 type QuoteState =
   | { status: "idle" }
   | { status: "loading" }
-  | { status: "done"; quote: string; author: string; model: string }
+  | { status: "done"; quote: string; author: string; note: string; model: string }
   | { status: "error"; message: string };
 
 /**
@@ -24,7 +24,8 @@ export function QuoteButton() {
       if (
         !res.ok ||
         typeof data.quote !== "string" ||
-        typeof data.author !== "string"
+        typeof data.author !== "string" ||
+        typeof data.note !== "string"
       ) {
         setState({
           status: "error",
@@ -36,6 +37,7 @@ export function QuoteButton() {
         status: "done",
         quote: data.quote,
         author: data.author,
+        note: data.note,
         model: data.model,
       });
     } catch {
@@ -64,6 +66,7 @@ export function QuoteButton() {
               “{state.quote}”
             </blockquote>
             <p className="mt-1 text-sm text-white/70">— {state.author}</p>
+            <p className="mt-3 text-sm text-amber-200/90">✨ {state.note}</p>
             <figcaption className="mt-2 text-xs text-emerald-300">
               ✓ Gemini is connected · {state.model}
             </figcaption>

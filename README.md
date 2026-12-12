@@ -117,7 +117,7 @@ ai-app-starter/
 ├── lib/
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
 │   └── gemini-errors.ts      # Friendly messages for key and model problems
-├── data/                     # Reference data: travel times and seasons (from M1)
+├── data/                     # Reference data: quotes now; travel times and seasons (from M1)
 ├── docs/
 │   ├── spec-template.md      # One-page spec: copy it for every new feature
 │   ├── specs/                # Your specs live here (README.md explains how)
@@ -145,7 +145,7 @@ ai-app-starter/
 
 Two ways to check that your key works, so a problem shows up now and not halfway through M1. Both use the model in `lib/model.ts` (`gemini-3.5-flash-lite`).
 
-**💬 Show me a quote** (on the home page): the friendly way. The button calls `POST /api/quote` on your own server, which asks Gemini for a famous quote. Your browser never sees the key.
+**💬 Show me a quote** (on the home page): the friendly way. The button calls `POST /api/quote` on your own server, which picks a random famous quote from `data/quotes.json` and asks Gemini for a one-line travel note about it. Your browser never sees the key.
 
 ```mermaid
 sequenceDiagram
@@ -153,9 +153,10 @@ sequenceDiagram
   participant S as 🔒 /api/quote (server)
   participant G as ✨ Gemini
   B->>S: POST /api/quote
-  S->>G: "Give me a quote" + API key
-  G-->>S: quote
-  S-->>B: { quote, author }
+  S->>S: pick a quote from data/quotes.json
+  S->>G: quote + API key
+  G-->>S: travel note
+  S-->>B: { quote, author, note }
 ```
 
 **`/api/health`**: the technical way. Open it in the browser to see a JSON report.
