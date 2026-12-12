@@ -48,7 +48,7 @@ flowchart LR
    ```bash
    npm run dev
    ```
-5. **See it.** Open [http://localhost:3000](http://localhost:3000). You should see **India Trip Planner: Coming soon: your trip planner**.
+5. **See it.** Open [http://localhost:3000](http://localhost:3000). You should see **India Trip Planner** with the quote and joke buttons and a **Plan your trip** form.
    Click **💬 Show me a quote**. A quote with **✓ Gemini is connected** means your key works.
 
 ### Put it online
@@ -110,14 +110,19 @@ ai-app-starter/
 │   ├── globals.css           # Tailwind CSS setup and colours
 │   └── api/
 │       ├── health/route.ts   # GET /api/health: checks your Gemini key (server only)
+│       ├── plan/route.ts     # POST /api/plan: trip form → Gemini itinerary (server only)
 │       ├── quote/route.ts    # POST /api/quote: quote + Gemini travel note (server only)
 │       └── joke/route.ts     # POST /api/joke: random joke from data/jokes.json
 ├── components/
+│   ├── trip-form.tsx         # "Plan your trip" form and the itinerary (runs in the browser)
+│   ├── day-card.tsx          # One day of the itinerary
 │   ├── quote-button.tsx      # "Show me a quote" button, left (runs in the browser)
 │   ├── joke-button.tsx       # "Tell me a joke" button, right (runs in the browser)
 │   └── rangoli.tsx           # Decorative rangoli art for the landing page
 ├── lib/
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
+│   ├── prompts.ts            # The trip planner's system prompt
+│   ├── itinerary.ts          # Zod schemas: TripRequest (form) and Itinerary (AI reply)
 │   └── gemini-errors.ts      # Friendly messages for key and model problems
 ├── data/                     # Reference data: quotes now; travel times and seasons (from M1)
 ├── docs/

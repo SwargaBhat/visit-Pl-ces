@@ -1,6 +1,6 @@
 # Spec: Trip form and day-by-day itinerary (MVP)
 
-**Milestone:** M1 · **Status:** Draft
+**Milestone:** M1 · **Status:** Approved
 
 <!-- Sections 1–3 were drafted by the AI from your notes. They're yours: edit them freely before approving. -->
 
@@ -86,12 +86,12 @@ As a traveller planning a trip in India, I want to describe my trip in a short f
 
 ## 5. Tasks
 <!-- One at a time. Run `npm run lint` and `npm run build` after each. -->
-- [ ] 1. Add `lib/prompts.ts` with the system prompt.
-- [ ] 2. Add `lib/itinerary.ts` with the `TripRequest` and `Itinerary` Zod schemas.
-- [ ] 3. Add `POST /api/plan`: check the input, call Gemini with structured output, return friendly errors. Test it once with a sample request.
-- [ ] 4. Add `components/day-card.tsx` to draw one day (city, theme, three parts of the day, travel, estimated cost).
-- [ ] 5. Add `components/trip-form.tsx`: eight fields (Starting city prefilled with "Mangalore, Karnataka"; currency USD/INR, default USD) with inline errors, a submit button with a loading state, and the result (title, summary, day cards, tips) or a friendly error.
-- [ ] 6. Put the form on `app/page.tsx`, add a changelog entry, and update the Commands section in README and the rules files.
+- [x] 1. Add `lib/prompts.ts` with the system prompt.
+- [x] 2. Add `lib/itinerary.ts` with the `TripRequest` and `Itinerary` Zod schemas.
+- [x] 3. Add `POST /api/plan`: check the input, call Gemini with structured output, return friendly errors. Test it once with a sample request.
+- [x] 4. Add `components/day-card.tsx` to draw one day (city, theme, three parts of the day, travel, estimated cost).
+- [x] 5. Add `components/trip-form.tsx`: eight fields (Starting city prefilled with "Mangalore, Karnataka"; currency USD/INR, default USD) with inline errors, a submit button with a loading state, and the result (title, summary, day cards, tips) or a friendly error.
+- [x] 6. Put the form on `app/page.tsx`, add a changelog entry, and update the Commands section in README and the rules files.
 - [ ] 7. Try the Rajasthan example in the browser and work through **Check**.
 
 ## 6. Check
