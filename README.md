@@ -105,14 +105,16 @@ flowchart LR
 ```
 ai-app-starter/
 ├── app/
-│   ├── page.tsx              # The home page: placeholder, quote button, changelog
+│   ├── page.tsx              # The home page: placeholder, quote and joke buttons, changelog
 │   ├── layout.tsx            # Shared HTML shell, fonts and page title
 │   ├── globals.css           # Tailwind CSS setup and colours
 │   └── api/
 │       ├── health/route.ts   # GET /api/health: checks your Gemini key (server only)
-│       └── quote/route.ts    # POST /api/quote: asks Gemini for a quote (server only)
+│       ├── quote/route.ts    # POST /api/quote: quote + Gemini travel note (server only)
+│       └── joke/route.ts     # POST /api/joke: random joke from data/jokes.json
 ├── components/
-│   ├── quote-button.tsx      # "Show me a quote" button (runs in the browser)
+│   ├── quote-button.tsx      # "Show me a quote" button, left (runs in the browser)
+│   ├── joke-button.tsx       # "Tell me a joke" button, right (runs in the browser)
 │   └── rangoli.tsx           # Decorative rangoli art for the landing page
 ├── lib/
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives

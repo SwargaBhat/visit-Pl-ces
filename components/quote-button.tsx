@@ -49,7 +49,7 @@ export function QuoteButton() {
   }
 
   return (
-    <div className="mt-8 flex flex-col items-center gap-4">
+    <div className="flex flex-col items-center gap-4">
       <button
         type="button"
         onClick={showQuote}

@@ -1,3 +1,4 @@
+import { JokeButton } from "@/components/joke-button";
 import { QuoteButton } from "@/components/quote-button";
 import { Rangoli } from "@/components/rangoli";
 
@@ -19,6 +20,7 @@ const changelog: ChangelogEntry[] = [
       "Shared project rules for AI coding assistants",
       "Night-sky landing page with rangoli-inspired art",
       "\"Show me a quote\" button to check the Gemini connection",
+      "\"Tell me a joke\" button with 122 jokes from data/jokes.json",
     ],
   },
 ];
@@ -47,7 +49,11 @@ export default function Home() {
           Coming soon: your trip planner
         </p>
 
-        <QuoteButton />
+        {/* Quote on the left, joke on the right (stacked on narrow screens) */}
+        <div className="mt-8 grid items-start gap-6 sm:grid-cols-2">
+          <QuoteButton />
+          <JokeButton />
+        </div>
 
         <section aria-labelledby="changelog" className="mt-16 text-left">
           <h2

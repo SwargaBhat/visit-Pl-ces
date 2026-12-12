@@ -48,3 +48,4 @@ Every feature starts from a one-page spec in `docs/specs/` (copied from `docs/sp
 - `npm run lint`: ESLint
 - `GET /api/health`: checks the Gemini key with one tiny call
 - `POST /api/quote`: picks a quote from `data/quotes.json` and asks Gemini for a travel note about it (used by the home page's "Show me a quote" button)
+- `POST /api/joke`: returns a random joke from `data/jokes.json`, no model call (used by the "Tell me a joke" button)
