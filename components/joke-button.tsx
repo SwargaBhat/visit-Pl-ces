@@ -21,7 +21,9 @@ export function JokeButton() {
     setState({ status: "loading" });
     try {
       const res = await fetch("/api/joke", { method: "POST" });
-      const data = await res.json();
+      // A server error page (e.g. a timeout) isn't JSON: treat it as a general error,
+      // not as "offline".
+      const data = await res.json().catch(() => ({}));
       if (
         !res.ok ||
         typeof data.setup !== "string" ||

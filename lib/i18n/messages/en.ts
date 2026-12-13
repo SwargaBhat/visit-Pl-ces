@@ -20,7 +20,7 @@ const en = {
   // Shared
   "common.thinking": "Thinking…",
   "common.error": "Something went wrong. Try again.",
-  "common.offline": "Couldn't reach the server. Is it running?",
+  "common.offline": "Couldn't connect. Check your internet and try again.",
 
   // Quote and joke buttons
   "quote.button": "💬 Show me a quote",
@@ -30,6 +30,7 @@ const en = {
   // Trip form
   "trip.heading": "Plan your trip",
   "trip.startCity": "Starting city",
+  "trip.startCityPlaceholder": "Type your starting city",
   "trip.destination": "Destination",
   "trip.destinationPlaceholder": "Japan: Kyoto and Osaka",
   "trip.month": "Month",
@@ -43,6 +44,7 @@ const en = {
   "trip.interestsPlaceholder": "Forts, food",
   "trip.submit": "🗺️ Plan my trip",
   "trip.loading": "Planning your trip…",
+  "trip.wait": "This usually takes 10–30 seconds.",
   "trip.tips": "💡 Tips",
   "trip.disclaimer":
     "Travel times, seasons and costs are AI estimates. Check before you book.",
@@ -68,6 +70,16 @@ const en = {
   "chat.planner": "Planner",
   "chat.typing": "Planner is typing…",
   "chat.error": "Couldn't get an answer. Please try again.",
+  "chat.suggest1": "What should we pack?",
+  "chat.suggest2": "Where should we eat on day 1?",
+  "chat.suggest3": "How can we save money on this trip?",
+
+  // Plan actions
+  "plan.copy": "📋 Copy plan",
+  "plan.copied": "✓ Copied",
+  "plan.copyFailed": "Couldn't copy. Select the text and copy it yourself.",
+  "plan.saved": "Your last plan, saved on this device",
+  "plan.clear": "Clear plan",
 
   // Form errors
   "err.required": "{field} is required",

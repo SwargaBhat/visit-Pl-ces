@@ -162,6 +162,7 @@ A menu in the top-right corner switches the site between 27 languages (English b
 | `npm run build` | Builds the production version (what Vercel runs). Works without a key |
 | `npm run start` | Serves the production build locally (after `npm run build`) |
 | `npm run lint` | Checks the code for common mistakes |
+| `npm test` | Runs the automated checks in `tests/` (no key needed, no AI calls) |
 
 ## Checking the Gemini connection
 

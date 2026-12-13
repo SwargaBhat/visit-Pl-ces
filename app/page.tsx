@@ -16,9 +16,21 @@ type ChangelogEntry = {
 const changelog: ChangelogEntry[] = [
   {
     milestone: "Extra",
+    title: "Quality and UX pass",
+    changes: [
+      "Planner first, then games; starting city is now empty so nobody plans from the wrong city",
+      "Budgets like 1,500 or 1,50,000 work; the cursor jumps to the first mistake",
+      "Loading cards while planning, then the page scrolls to your plan",
+      "Copy plan, Clear plan, and your last plan stays after a refresh",
+      "Chat suggestions, travel icons that match the mode, clearer error messages",
+      "npm test: 51 automated checks, including every translation",
+    ],
+  },
+  {
+    milestone: "Extra",
     title: "Trip chat",
     changes: [
-      "\"Ask about your trip\" chat next to the itinerary (below it on phones)",
+      '"Ask about your trip" chat next to the itinerary (below it on phones)',
       "Answers stream in word by word, know your plan, and follow the language menu",
       "Stop button, and a fresh chat for every new plan",
     ],
@@ -67,8 +79,8 @@ const changelog: ChangelogEntry[] = [
       "Model ID set in one place: lib/model.ts",
       "Shared project rules for AI coding assistants",
       "Night-sky landing page with rangoli-inspired art",
-      "\"Show me a quote\" button to check the Gemini connection",
-      "\"Tell me a joke\" button with 122 jokes from data/jokes.json",
+      '"Show me a quote" button to check the Gemini connection',
+      '"Tell me a joke" button with 122 jokes from data/jokes.json',
     ],
   },
 ];
@@ -89,8 +101,6 @@ export default function Home() {
       </div>
 
       <div className="relative w-full max-w-xl text-center">
-        <GamesSection />
-
         <p className="text-sm font-medium uppercase tracking-widest text-amber-300">
           <T k="page.workshop" />
         </p>
@@ -104,13 +114,16 @@ export default function Home() {
           <T k="page.badge" />
         </p>
 
+        <TripForm />
+
+        {/* Something fun once the plan is done */}
+        <GamesSection />
+
         {/* Quote on the left, joke on the right (stacked on narrow screens) */}
         <div className="mt-8 grid items-start gap-6 sm:grid-cols-2">
           <QuoteButton />
           <JokeButton />
         </div>
-
-        <TripForm />
 
         <section aria-labelledby="changelog" className="mt-16 text-left">
           <h2
@@ -125,7 +138,7 @@ export default function Home() {
           <ol className="mt-4 space-y-4">
             {changelog.map((entry) => (
               <li
-                key={entry.milestone}
+                key={`${entry.milestone}-${entry.title}`}
                 className="rounded-xl border border-white/15 bg-slate-950/40 p-5 backdrop-blur-sm"
               >
                 <p className="flex items-baseline gap-3">

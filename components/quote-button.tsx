@@ -11,7 +11,6 @@ type QuoteState =
       quote: string;
       author: string;
       note: string;
-      model: string;
     }
   | { status: "error"; message: string };
 
@@ -32,7 +31,9 @@ export function QuoteButton() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ language: lang }),
       });
-      const data = await res.json();
+      // A server error page (e.g. a timeout) isn't JSON: treat it as a general error,
+      // not as "offline".
+      const data = await res.json().catch(() => ({}));
       if (
         !res.ok ||
         typeof data.quote !== "string" ||
@@ -50,7 +51,6 @@ export function QuoteButton() {
         quote: data.quote,
         author: data.author,
         note: data.note,
-        model: data.model,
       });
     } catch {
       setState({
@@ -85,7 +85,7 @@ export function QuoteButton() {
             </p>
             <p className="mt-3 text-sm text-amber-200/90">✨ {state.note}</p>
             <figcaption className="mt-2 text-xs text-emerald-300">
-              {t("quote.connected")} · {state.model}
+              {t("quote.connected")}
             </figcaption>
           </figure>
         )}

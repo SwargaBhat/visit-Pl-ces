@@ -37,7 +37,7 @@ Every feature starts from a one-page spec in `docs/specs/` (copied from `docs/sp
 1. Read the spec. The person writes **Why**, **Done when** and **Not now**.
 2. When asked to plan, fill in **Plan** and **Tasks** only, then **stop and wait for approval**. Don't write code before the spec's status is `Approved`.
 3. Build one task at a time, with the smallest change that does it, and tick it off in the spec.
-4. Run `npm run lint` and `npm run build` before saying a task is done.
+4. Run `npm run lint`, `npm test` and `npm run build` before saying a task is done.
 5. Review the result against `docs/critic-checklist.md` and the spec's **Check** section.
 6. Explain what changed in plain language; participants are learning.
 
@@ -46,6 +46,7 @@ Every feature starts from a one-page spec in `docs/specs/` (copied from `docs/sp
 - `npm run dev`: local dev server at http://localhost:3000
 - `npm run build`: production build (must pass with no key)
 - `npm run lint`: ESLint
+- `npm test`: automated checks (schemas, helpers, every translation); no API key or model calls needed
 - `GET /api/health`: checks the Gemini key with one tiny call
 - `POST /api/plan`: turns the trip form into a day-by-day itinerary with Gemini (used by the home page's "Plan my trip" form)
 - `POST /api/chat`: answers follow-up questions about the plan on screen, streamed as plain text (used by the "Ask about your trip" chat next to the itinerary)

@@ -8,8 +8,16 @@ import {
   type KeyboardEvent,
 } from "react";
 import { useT } from "@/components/i18n/language-provider";
+import type { MessageKey } from "@/lib/i18n/messages/en";
 import { MAX_MESSAGES, MAX_QUESTION, type ChatMessage } from "@/lib/chat";
 import type { Itinerary, TripRequest } from "@/lib/itinerary";
+
+// Tap-to-ask questions, shown while the chat is empty.
+const SUGGESTIONS: MessageKey[] = [
+  "chat.suggest1",
+  "chat.suggest2",
+  "chat.suggest3",
+];
 
 // Answers sent back as history are trimmed, to keep each request small.
 const MAX_HISTORY_ANSWER = 2000;
@@ -53,9 +61,8 @@ export function TripChat({
     setDraft(question);
   }
 
-  async function ask(event?: FormEvent<HTMLFormElement>) {
-    event?.preventDefault();
-    const question = draft.trim();
+  async function ask(text: string) {
+    const question = text.trim();
     if (!question || streaming) return;
 
     const history: ChatMessage[] = [
@@ -66,7 +73,7 @@ export function TripChat({
       { role: "user" as const, content: question },
     ].slice(-MAX_MESSAGES);
 
-    setDraft("");
+    if (text === draft) setDraft(""); // keep a half-typed question when a suggestion is tapped
     setError(null);
     setMessages((m) => [
       ...m,
@@ -135,14 +142,15 @@ export function TripChat({
       !event.nativeEvent.isComposing
     ) {
       event.preventDefault();
-      void ask();
+      void ask(draft);
     }
   }
 
   return (
     <section
+      id="trip-chat"
       aria-labelledby="chat-heading"
-      className="flex flex-col rounded-xl border border-white/15 bg-slate-950/60 p-4 backdrop-blur-sm lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)]"
+      className="flex scroll-mt-6 flex-col rounded-xl border border-white/15 bg-slate-950/60 p-4 backdrop-blur-sm lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)]"
     >
       <h3 id="chat-heading" className="font-semibold text-white">
         💬 {t("chat.heading")}
@@ -151,7 +159,9 @@ export function TripChat({
 
       <div
         ref={listRef}
-        className="mt-3 max-h-96 min-h-24 flex-1 space-y-3 overflow-y-auto pr-1 lg:max-h-none"
+        className={`max-h-96 flex-1 space-y-3 overflow-y-auto pr-1 lg:max-h-none ${
+          messages.length > 0 ? "mt-3 min-h-24" : ""
+        }`}
       >
         {messages.map((m, i) => (
           <div
@@ -190,7 +200,29 @@ export function TripChat({
         </p>
       )}
 
-      <form onSubmit={ask} className="mt-3 flex items-end gap-2">
+      {messages.length === 0 && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {SUGGESTIONS.map((key) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => void ask(t(key))}
+              disabled={streaming}
+              className="rounded-full border border-amber-300/40 bg-amber-300/10 px-3 py-1 text-left text-xs text-amber-100 transition hover:bg-amber-300/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200 disabled:opacity-50"
+            >
+              {t(key)}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <form
+        onSubmit={(event: FormEvent<HTMLFormElement>) => {
+          event.preventDefault();
+          void ask(draft);
+        }}
+        className="mt-3 flex items-end gap-2"
+      >
         <label htmlFor="chat-question" className="sr-only">
           {t("chat.placeholder")}
         </label>

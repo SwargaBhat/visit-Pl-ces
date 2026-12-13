@@ -2,33 +2,7 @@
 
 import { useT } from "@/components/i18n/language-provider";
 import type { Currency, ItineraryDay } from "@/lib/itinerary";
-
-/** Rupees keep Indian digit grouping (₹1,50,000); others follow the page language. */
-function localeFor(currency: Currency, lang: string) {
-  return currency === "INR" ? "en-IN" : lang;
-}
-
-/** "$1,200", "€950" or "₹1,50,000", rounded to whole units. */
-export function formatMoney(amount: number, currency: Currency, lang = "en") {
-  return new Intl.NumberFormat(localeFor(currency, lang), {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  }).format(amount);
-}
-
-/** The short symbol for a currency, e.g. "$", "€", "¥", "₹". */
-export function currencySymbol(currency: Currency, lang = "en") {
-  return (
-    new Intl.NumberFormat(localeFor(currency, lang), {
-      style: "currency",
-      currency,
-      currencyDisplay: "narrowSymbol",
-    })
-      .formatToParts(0)
-      .find((part) => part.type === "currency")?.value ?? currency
-  );
-}
+import { formatMoney, travelIcon } from "@/lib/money";
 
 const parts = [
   { key: "morning", label: "day.morning", icon: "🌅" },
@@ -59,7 +33,8 @@ export function DayCard({
 
       {day.travel && (
         <p className="mt-3 rounded-lg bg-white/5 px-3 py-2 text-sm text-white/80">
-          🚆 {day.travel.mode}: {day.travel.from} → {day.travel.to} ·{" "}
+          <span aria-hidden="true">{travelIcon(day.travel.mode)}</span>{" "}
+          {day.travel.mode}: {day.travel.from} → {day.travel.to} ·{" "}
           {t("day.hours", { hours: day.travel.hours })}{" "}
           <span className="text-white/50">{t("day.estimate")}</span>
         </p>

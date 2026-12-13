@@ -48,7 +48,7 @@ export function GamesSection() {
   const game = GAMES.find((g) => g.id === active) ?? GAMES[0];
 
   return (
-    <section aria-labelledby="games-heading" className="mb-14">
+    <section aria-labelledby="games-heading" className="mt-16">
       <h2
         id="games-heading"
         className="text-sm font-medium uppercase tracking-widest text-amber-300"
