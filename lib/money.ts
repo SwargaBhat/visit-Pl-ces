@@ -5,12 +5,21 @@ function localeFor(currency: Currency, lang: string) {
   return currency === "INR" ? "en-IN" : lang;
 }
 
-/** "$1,200", "€950" or "₹1,50,000", rounded to whole units. */
-export function formatMoney(amount: number, currency: Currency, lang = "en") {
+/**
+ * "$1,200", "€950" or "₹1,50,000", rounded to whole units by default.
+ * Pass decimals (e.g. 2) for small amounts like "€9.27".
+ */
+export function formatMoney(
+  amount: number,
+  currency: Currency,
+  lang = "en",
+  decimals = 0,
+) {
   return new Intl.NumberFormat(localeFor(currency, lang), {
     style: "currency",
     currency,
-    maximumFractionDigits: 0,
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
   }).format(amount);
 }
 

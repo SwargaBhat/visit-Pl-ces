@@ -50,6 +50,7 @@ Every feature starts from a one-page spec in `docs/specs/` (copied from `docs/sp
 - `GET /api/health`: checks the Gemini key with one tiny call
 - `POST /api/plan`: turns the trip form into a day-by-day itinerary with Gemini (used by the home page's "Plan my trip" form)
 - `POST /api/chat`: answers follow-up questions about the plan on screen, streamed as plain text (used by the "Ask about your trip" chat next to the itinerary)
+- `GET /api/rates`: today's exchange rates for the 10 currencies from ExchangeRate-API (free, no key), cached for hours on the server; no model call (used by the currency calculator and "Also show costs in")
 - `POST /api/quote`: picks a quote from `data/quotes.json` and asks Gemini for a travel note about it (used by the home page's "Show me a quote" button)
 - `POST /api/joke`: returns a random joke from `data/jokes.json`, no model call (used by the "Tell me a joke" button)
 

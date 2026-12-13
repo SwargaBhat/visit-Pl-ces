@@ -2,6 +2,7 @@
 
 import { useT } from "@/components/i18n/language-provider";
 import type { Currency, ItineraryDay } from "@/lib/itinerary";
+import { convert, type Rates } from "@/lib/currency";
 import { formatMoney, travelIcon } from "@/lib/money";
 
 const parts = [
@@ -14,9 +15,12 @@ const parts = [
 export function DayCard({
   day,
   currency,
+  second,
 }: {
   day: ItineraryDay;
   currency: Currency;
+  // Optional second currency for the cost line, e.g. INR next to EUR.
+  second?: { currency: Currency; rates: Rates["rates"] };
 }) {
   const { t, lang } = useT();
   return (
@@ -54,6 +58,23 @@ export function DayCard({
       <p className="mt-4 text-sm text-emerald-300">
         ≈ {formatMoney(day.estCost.min, currency, lang)}–
         {formatMoney(day.estCost.max, currency, lang)}{" "}
+        {second && (
+          <span className="text-emerald-200/80">
+            (≈{" "}
+            {formatMoney(
+              convert(day.estCost.min, currency, second.currency, second.rates),
+              second.currency,
+              lang,
+            )}
+            –
+            {formatMoney(
+              convert(day.estCost.max, currency, second.currency, second.rates),
+              second.currency,
+              lang,
+            )}
+            ){" "}
+          </span>
+        )}
         <span className="text-white/50">{t("day.costNote")}</span>
       </p>
     </article>

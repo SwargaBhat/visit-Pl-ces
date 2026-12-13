@@ -81,6 +81,23 @@ const en = {
   "plan.saved": "Your last plan, saved on this device",
   "plan.clear": "Clear plan",
 
+  // Currency calculator
+  "fx.heading": "💱 Currency calculator",
+  "fx.amount": "Amount",
+  "fx.from": "From",
+  "fx.to": "To",
+  "fx.swap": "Swap currencies",
+  "fx.rate": "1 {from} = {rate} {to}",
+  "fx.updated": "Rates from {date}",
+  "fx.credit": "Rates by Exchange Rate API",
+  "fx.note":
+    "Mid-market rates, for planning only. Banks and cards usually charge a little more.",
+  "fx.unavailable":
+    "Exchange rates aren't available right now. Please try again later.",
+  "fx.loading": "Loading today's rates…",
+  "fx.alsoIn": "Also show costs in",
+  "fx.noConvert": "Don't convert",
+
   // Form errors
   "err.required": "{field} is required",
   "err.tooLong": "{field} is too long",

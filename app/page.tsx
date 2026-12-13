@@ -4,6 +4,7 @@ import { T } from "@/components/i18n/t";
 import { JokeButton } from "@/components/joke-button";
 import { QuoteButton } from "@/components/quote-button";
 import { Rangoli } from "@/components/rangoli";
+import { CurrencyCalculator } from "@/components/currency-calculator";
 import { TripForm } from "@/components/trip-form";
 
 type ChangelogEntry = {
@@ -14,6 +15,15 @@ type ChangelogEntry = {
 
 // Newest first. Add an entry here each time you finish a milestone.
 const changelog: ChangelogEntry[] = [
+  {
+    milestone: "Extra",
+    title: "Currency calculator",
+    changes: [
+      "💱 Currency calculator for the 10 currencies, with a swap button",
+      "Live daily rates from ExchangeRate-API, cached on our server for hours",
+      '"Also show costs in" adds a second currency to every day of a plan',
+    ],
+  },
   {
     milestone: "Extra",
     title: "Quality and UX pass",
@@ -115,6 +125,8 @@ export default function Home() {
         </p>
 
         <TripForm />
+
+        <CurrencyCalculator />
 
         {/* Something fun once the plan is done */}
         <GamesSection />

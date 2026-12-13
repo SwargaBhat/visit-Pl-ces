@@ -112,6 +112,7 @@ ai-app-starter/
 │       ├── health/route.ts   # GET /api/health: checks your Gemini key (server only)
 │       ├── plan/route.ts     # POST /api/plan: trip form → Gemini itinerary (server only)
 │       ├── chat/route.ts     # POST /api/chat: follow-up questions, streamed answers (server only)
+│       ├── rates/route.ts    # GET /api/rates: live exchange rates, cached for hours (no key)
 │       ├── quote/route.ts    # POST /api/quote: quote + Gemini travel note (server only)
 │       └── joke/route.ts     # POST /api/joke: random joke from data/jokes.json
 ├── components/
@@ -122,6 +123,7 @@ ai-app-starter/
 │   ├── i18n/                 # Language provider, picker (top-right) and <T> for server pages
 │   ├── trip-form.tsx         # "Plan your trip" form and the itinerary (runs in the browser)
 │   ├── day-card.tsx          # One day of the itinerary
+│   ├── currency-calculator.tsx # Currency calculator box (runs in the browser)
 │   ├── trip-chat.tsx         # "Ask about your trip" chat next to the itinerary (runs in the browser)
 │   ├── quote-button.tsx      # "Show me a quote" button, left (runs in the browser)
 │   ├── joke-button.tsx       # "Tell me a joke" button, right (runs in the browser)
@@ -129,6 +131,7 @@ ai-app-starter/
 ├── lib/
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
 │   ├── prompts.ts            # System prompts: the trip planner and the follow-up chat
+│   ├── currency.ts           # Exchange rates: Zod schemas and convert()
 │   ├── chat.ts               # Zod schema for chat requests (trip, plan, messages)
 │   ├── i18n/                 # 27 languages: languages.ts, loaders.ts, messages/<code>.ts
 │   ├── itinerary.ts          # Zod schemas: TripRequest (form) and Itinerary (AI reply)

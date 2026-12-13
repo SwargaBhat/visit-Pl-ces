@@ -11,6 +11,7 @@ import {
   useSavedPlan,
 } from "@/components/saved-plan";
 import { TripChat } from "@/components/trip-chat";
+import { useRates } from "@/components/use-rates";
 import {
   CURRENCIES,
   Itinerary,
@@ -361,8 +362,14 @@ function ItineraryView({
   restored: boolean; // shown again after a refresh, not just made
   onClear: () => void;
 }) {
-  const { t } = useT();
+  const { t, lang } = useT();
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const ratesState = useRates();
+  const [alsoIn, setAlsoIn] = useState<Currency | "">(""); // "" = don't convert
+  const second =
+    alsoIn && alsoIn !== currency && ratesState.status === "ready"
+      ? { currency: alsoIn, rates: ratesState.rates.rates }
+      : undefined;
 
   useEffect(() => {
     const title = titleRef.current;
@@ -403,10 +410,28 @@ function ItineraryView({
             {t("plan.clear")}
           </button>
         </div>
+        {/* Only offered once today's rates have loaded. */}
+        {ratesState.status === "ready" && (
+          <label className="mt-3 inline-flex items-center gap-2 text-sm text-white/80">
+            {t("fx.alsoIn")}
+            <select
+              value={alsoIn}
+              onChange={(e) => setAlsoIn(e.target.value as Currency | "")}
+              className="rounded-full border border-white/25 bg-slate-900/70 px-3 py-1 text-sm text-white focus:border-amber-300 focus:outline-none"
+            >
+              <option value="">{t("fx.noConvert")}</option>
+              {CURRENCIES.filter((c) => c !== currency).map((c) => (
+                <option key={c} value={c}>
+                  {c} ({currencySymbol(c, lang)})
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
       </div>
 
       {itinerary.days.map((day) => (
-        <DayCard key={day.day} day={day} currency={currency} />
+        <DayCard key={day.day} day={day} currency={currency} second={second} />
       ))}
 
       {itinerary.tips.length > 0 && (
