@@ -1,0 +1,63 @@
+# Spec: Food expert
+
+**Milestone:** M2 extension (7 specialists) · **Status:** Draft · **Order:** 4 of 7 (weather → transport → accommodation → food → sites → activities → team)
+
+## 1. Why
+As a traveler, I want to know what to eat, where and how (local dishes, food areas and markets, meal customs, vegetarian options), so that food becomes a highlight of the trip rather than a guess.
+
+## 2. Done when
+<!-- Drafted by the AI from your request: edit freely. -->
+- [ ] `npm run agent -- food` shows a food guide for the sample Japan trip. It has:
+  - **dishes to try**, each with where and a note;
+  - **food areas or markets**;
+  - **meal customs** (timing, reservations, tipping);
+  - **dietary notes**, such as how easy vegetarian, vegan, halal or Jain food is to find;
+  - a confidence level.
+- [ ] When the interests include food, the guide is fuller (up to 10 dishes).
+- [ ] When the travelers mention "vegetarian", the dishes and dietary notes respect that.
+- [ ] A bad model reply fails the Zod check with a clear error.
+
+## 3. Not now
+- Named restaurant bookings, opening hours or menus
+- Food prices (the budget expert covers food costs)
+
+---
+<!-- Everything below is drafted by the AI and approved by you before any code. -->
+
+## 4. Plan
+- **New agent, split from the culture agent's `food` list:** `lib/agents/food.ts`, following the same conventions.
+- **Data shape (Zod):**
+  ```ts
+  FoodGuide = z.object({
+    dishes: z.array(z.object({
+      dish: z.string(), where: z.string(), note: z.string(),
+      dietary: z.array(z.enum(["vegetarian", "vegan", "contains-meat", "contains-fish", "contains-pork"])),
+    })).min(3).max(10),
+    foodAreas: z.array(z.object({ name: z.string(), city: z.string(), why: z.string() })).max(6),
+    mealCustoms: z.array(z.string()),
+    dietaryNotes: z.array(z.string()),
+    confidence: Confidence,
+  });
+  ```
+- **Prompt:**
+  - You are a food expert.
+  - Suggest local dishes and where to find them.
+  - Respect any dietary needs mentioned in the travelers or interests.
+  - Note customs (reservations, tipping, meal times).
+  - Never invent opening hours or prices.
+  - Stay on food.
+- **Files:**
+  - `lib/agents/food.ts`;
+  - `tests/agents/food.test.ts`;
+  - `npm run agent -- food`;
+  - a new sample trip, `japan-vegetarian`.
+
+## 5. Tasks
+<!-- One at a time. Run `npm run lint`, `npm test` and `npm run build` after each. -->
+- [ ] 1. The schema, prompt and builder, plus tests and the new sample.
+- [ ] 2. `runFoodAgent`. Try it on Japan, Japan with a vegetarian traveler, and Rajasthan, then adjust.
+
+## 6. Check
+- [ ] Every line in "Done when" is true
+- [ ] `docs/critic-checklist.md` passes
+- [ ] `npm run lint`, `npm test` and `npm run build` pass
