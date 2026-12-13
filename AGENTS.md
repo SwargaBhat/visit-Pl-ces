@@ -1,10 +1,10 @@
-# Project rules: India Trip Planner
+# Project rules: World Trip Planner
 
 These rules apply to every AI coding assistant working in this repo (Claude Code, Codex, Gemini CLI, Cursor, and others). `CLAUDE.md`, `AGENTS.md` and `GEMINI.md` hold the same rules: change all three together.
 
 ## What this project is
 
-A Next.js web app, built during a two-day workshop, that plans trips across India. Features arrive one milestone at a time (M0 → M4). Each milestone has a spec in `docs/`. Build only what the current spec asks for.
+A Next.js web app, built during a two-day workshop, that plans trips anywhere in the world. Features arrive one milestone at a time (M0 → M4). Each milestone has a spec in `docs/`. Build only what the current spec asks for.
 
 ## Stack
 

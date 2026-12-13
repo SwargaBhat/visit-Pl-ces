@@ -4,9 +4,9 @@ import type { Messages } from "./en";
 const fr: Messages = {
   "lang.label": "Langue",
   "page.workshop": "Atelier des développeurs IA",
-  "page.title": "Planificateur de voyages en Inde",
+  "page.title": "Planificateur de voyages dans le monde",
   "page.tagline":
-    "Un assistant multi-agents qui planifie des voyages réalistes à travers l'Inde.",
+    "Un assistant multi-agents qui planifie des voyages réalistes partout dans le monde.",
   "page.badge":
     "✨ La planification est en ligne : essayez le formulaire ci-dessous",
   "page.changelog": "Journal des modifications",
@@ -19,7 +19,8 @@ const fr: Messages = {
   "joke.button": "😄 Raconte-moi une blague",
   "trip.heading": "Planifiez votre voyage",
   "trip.startCity": "Ville de départ",
-  "trip.region": "Région ou villes",
+  "trip.destination": "Destination",
+  "trip.destinationPlaceholder": "Japon : Kyoto et Osaka",
   "trip.month": "Mois",
   "trip.monthPlaceholder": "Choisissez un mois",
   "trip.days": "Jours (1–{max})",
@@ -80,10 +81,17 @@ const fr: Messages = {
   "rps.result": "Vous : {you} · Ordinateur : {cpu} · {result}",
   "rps.score": "Victoires {wins} · Défaites {losses} · Nuls {draws}",
   "rps.reset": "Réinitialiser le score",
-  "hangman.prompt": "Devinez la ville indienne · {left} erreurs restantes",
+  "hangman.prompt": "Devinez le mot secret · {left} erreurs restantes",
   "hangman.won": "🎉 Trouvé !",
   "hangman.lost": "😢 Plus d'essais. C'était {word}.",
   "hangman.newWord": "Nouveau mot",
+  "hangman.setup":
+    "Joueur 1 : tapez un mot secret que le joueur 2 devra deviner.",
+  "hangman.secretLabel": "Mot secret",
+  "hangman.hideHint":
+    "Ne laissez pas le joueur 2 regarder pendant que vous tapez.",
+  "hangman.start": "Commencer à deviner",
+  "hangman.invalid": "Utilisez 2 à 20 lettres A–Z. Les espaces sont acceptés.",
   "four.turn": "À vous : choisissez une colonne pour lâcher un 🟡.",
   "snake.ready": "Appuyez sur Commencer, puis utilisez les flèches ou WASD.",
   "kite.ready":

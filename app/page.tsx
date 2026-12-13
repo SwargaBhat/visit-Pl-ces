@@ -16,6 +16,15 @@ type ChangelogEntry = {
 const changelog: ChangelogEntry[] = [
   {
     milestone: "Extra",
+    title: "Trips anywhere in the world",
+    changes: [
+      "Now called World Trip Planner: type any destination, such as Japan, Lisbon or the Swiss Alps",
+      "10 currencies: USD, INR, EUR, GBP, JPY, AUD, CAD, SGD, AED and CNY",
+      "Memory match uses everyday pictures; Hangman is for two players, and player 1 types the secret word",
+    ],
+  },
+  {
+    milestone: "Extra",
     title: "27 languages",
     changes: [
       "Language menu in the top-right corner, English by default, remembered between visits",

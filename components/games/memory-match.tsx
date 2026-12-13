@@ -4,7 +4,7 @@ import { useT } from "@/components/i18n/language-provider";
 import { useEffect, useRef, useState } from "react";
 import { secondaryButton, statusText } from "./styles";
 
-const EMOJI = ["🐘", "🛺", "🪔", "🥭", "🏏", "🕌"];
+const EMOJI = ["🍎", "🚗", "🏠", "⚽", "🌙", "🐶"];
 
 type Card = { id: number; emoji: string; matched: boolean };
 

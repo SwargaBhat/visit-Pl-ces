@@ -3,13 +3,31 @@
 import { useT } from "@/components/i18n/language-provider";
 import type { Currency, ItineraryDay } from "@/lib/itinerary";
 
-/** "$1,200" or "₹1,50,000", rounded to whole units. */
-export function formatMoney(amount: number, currency: Currency) {
-  return new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en-US", {
+/** Rupees keep Indian digit grouping (₹1,50,000); others follow the page language. */
+function localeFor(currency: Currency, lang: string) {
+  return currency === "INR" ? "en-IN" : lang;
+}
+
+/** "$1,200", "€950" or "₹1,50,000", rounded to whole units. */
+export function formatMoney(amount: number, currency: Currency, lang = "en") {
+  return new Intl.NumberFormat(localeFor(currency, lang), {
     style: "currency",
     currency,
     maximumFractionDigits: 0,
   }).format(amount);
+}
+
+/** The short symbol for a currency, e.g. "$", "€", "¥", "₹". */
+export function currencySymbol(currency: Currency, lang = "en") {
+  return (
+    new Intl.NumberFormat(localeFor(currency, lang), {
+      style: "currency",
+      currency,
+      currencyDisplay: "narrowSymbol",
+    })
+      .formatToParts(0)
+      .find((part) => part.type === "currency")?.value ?? currency
+  );
 }
 
 const parts = [
@@ -26,7 +44,7 @@ export function DayCard({
   day: ItineraryDay;
   currency: Currency;
 }) {
-  const { t } = useT();
+  const { t, lang } = useT();
   return (
     <article className="rounded-xl border border-white/15 bg-slate-950/40 p-5 text-left backdrop-blur-sm">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
@@ -59,8 +77,8 @@ export function DayCard({
       </dl>
 
       <p className="mt-4 text-sm text-emerald-300">
-        ≈ {formatMoney(day.estCost.min, currency)}–
-        {formatMoney(day.estCost.max, currency)}{" "}
+        ≈ {formatMoney(day.estCost.min, currency, lang)}–
+        {formatMoney(day.estCost.max, currency, lang)}{" "}
         <span className="text-white/50">{t("day.costNote")}</span>
       </p>
     </article>

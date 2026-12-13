@@ -21,7 +21,18 @@ export const MONTHS = [
   "December",
 ] as const;
 
-export const CURRENCIES = ["USD", "INR"] as const;
+export const CURRENCIES = [
+  "USD",
+  "INR",
+  "EUR",
+  "GBP",
+  "JPY",
+  "AUD",
+  "CAD",
+  "SGD",
+  "AED",
+  "CNY",
+] as const;
 export type Currency = (typeof CURRENCIES)[number];
 
 export const MAX_DAYS = 14;
@@ -33,7 +44,7 @@ const text = (max: number) =>
 /** What the trip form sends. Checked in the browser and again on the server. */
 export const TripRequest = z.object({
   startCity: text(100),
-  region: text(100),
+  destination: text(100), // anywhere: "Japan: Kyoto and Osaka", "Lisbon"
   month: z.enum(MONTHS, { error: "err.month" }),
   days: z
     .number({ error: "err.daysNumber" })

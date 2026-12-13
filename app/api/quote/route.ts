@@ -21,7 +21,7 @@ const noteSchema = z.object({
   note: z
     .string()
     .min(1)
-    .describe("One short sentence linking the quote to travelling in India"),
+    .describe("One short sentence linking the quote to travelling"),
 });
 
 // Optional body: { language }. Anything invalid falls back to English.
@@ -51,7 +51,7 @@ export async function POST(request: Request) {
       model: google(GEMINI_MODEL),
       schema: noteSchema,
       system:
-        "You are a warm, thoughtful travel companion for trips across India. Given a famous quote, write one short sentence (at most 25 words) on how it could inspire a traveller in India. Don't repeat the quote. Don't state facts like travel times, prices or seasons. Write the sentence in the language you are asked for.",
+        "You are a warm, thoughtful travel companion. Given a famous quote, write one short sentence (at most 25 words) on how it could inspire a traveller. Don't repeat the quote. Don't state facts like travel times, prices or seasons. Write the sentence in the language you are asked for.",
       prompt: `Quote: "${quote}" (${author})\nWrite the note in ${language}.`,
       maxOutputTokens: 120,
     });

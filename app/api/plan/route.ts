@@ -53,7 +53,7 @@ export async function POST(request: Request) {
   const prompt = [
     "Plan this trip:",
     `- Starting city: ${trip.startCity}`,
-    `- Region or cities: ${trip.region}`,
+    `- Destination: ${trip.destination}`,
     `- Month: ${trip.month}`,
     `- Days: ${trip.days}`,
     `- Travelers: ${trip.travelers}`,

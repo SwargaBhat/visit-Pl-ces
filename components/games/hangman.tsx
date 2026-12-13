@@ -1,37 +1,21 @@
 "use client";
 
 import { useT } from "@/components/i18n/language-provider";
-import { useState, type KeyboardEvent } from "react";
-import { secondaryButton, statusText } from "./styles";
-
-const CITIES = [
-  "JAIPUR",
-  "MYSURU",
-  "VARANASI",
-  "UDAIPUR",
-  "KOCHI",
-  "AMRITSAR",
-  "HAMPI",
-  "SHIMLA",
-  "MUNNAR",
-  "PUDUCHERRY",
-  "DARJEELING",
-  "RISHIKESH",
-  "JODHPUR",
-  "MANGALURU",
-  "AGRA",
-  "MADURAI",
-  "GANGTOK",
-  "HYDERABAD",
-  "KOLKATA",
-  "OOTY",
-];
+import { useState, type FormEvent, type KeyboardEvent } from "react";
+import { primaryButton, secondaryButton, statusText } from "./styles";
 
 const MAX_WRONG = 6;
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
-function randomCity() {
-  return CITIES[Math.floor(Math.random() * CITIES.length)];
+/**
+ * Player 1's word, cleaned up: upper case, single spaces.
+ * Returns null unless it is 2–20 letters A–Z (spaces allowed between words).
+ */
+function cleanWord(raw: string): string | null {
+  const word = raw.trim().replace(/\s+/g, " ").toUpperCase();
+  const letters = word.replace(/ /g, "").length;
+  if (!/^[A-Z ]+$/.test(word) || letters < 2 || letters > 20) return null;
+  return word;
 }
 
 /** The figure, one piece per wrong guess. */
@@ -58,16 +42,91 @@ function Figure({ wrong }: { wrong: number }) {
   );
 }
 
-/** Hangman with Indian city names. Tap the letters or type them. */
+/** Player 1 types a secret word without player 2 seeing it. */
+function Setup({ onStart }: { onStart: (word: string) => void }) {
+  const { t } = useT();
+  const [draft, setDraft] = useState("");
+  const [invalid, setInvalid] = useState(false);
+
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const word = cleanWord(draft);
+    if (!word) {
+      setInvalid(true);
+      return;
+    }
+    onStart(word);
+  }
+
+  return (
+    <form
+      onSubmit={submit}
+      noValidate
+      className="flex w-full max-w-xs flex-col items-center gap-3"
+    >
+      <p className={statusText}>{t("hangman.setup")}</p>
+      <label htmlFor="hangman-secret" className="sr-only">
+        {t("hangman.secretLabel")}
+      </label>
+      <input
+        id="hangman-secret"
+        type="password"
+        autoComplete="off"
+        spellCheck={false}
+        maxLength={40}
+        value={draft}
+        onChange={(e) => {
+          setDraft(e.target.value);
+          setInvalid(false);
+        }}
+        placeholder={t("hangman.secretLabel")}
+        aria-invalid={invalid}
+        aria-describedby="hangman-secret-hint"
+        className="w-full rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-center text-white placeholder:text-white/40 focus:border-amber-200 focus:outline-none"
+      />
+      <p
+        id="hangman-secret-hint"
+        aria-live="polite"
+        className={`text-xs ${invalid ? "text-rose-200" : "text-white/60"}`}
+      >
+        {invalid ? t("hangman.invalid") : t("hangman.hideHint")}
+      </p>
+      <button type="submit" className={primaryButton}>
+        {t("hangman.start")}
+      </button>
+    </form>
+  );
+}
+
+/** Two-player Hangman: player 1 sets the word, player 2 taps or types letters. */
 export function Hangman() {
   const { t } = useT();
-  const [word, setWord] = useState(randomCity);
+  const [word, setWord] = useState<string | null>(null);
   const [guessed, setGuessed] = useState<string[]>([]);
 
-  const wrong = guessed.filter((l) => !word.includes(l)).length;
-  const won = word.split("").every((l) => guessed.includes(l));
+  if (word === null) {
+    return (
+      <div className="flex flex-col items-center gap-4">
+        <Figure wrong={0} />
+        <Setup
+          onStart={(w) => {
+            setWord(w);
+            setGuessed([]);
+          }}
+        />
+      </div>
+    );
+  }
+
+  const secret = word;
+  const wrong = guessed.filter((l) => !secret.includes(l)).length;
+  const won = secret
+    .replace(/ /g, "")
+    .split("")
+    .every((l) => guessed.includes(l));
   const lost = wrong >= MAX_WRONG;
   const over = won || lost;
+  const shown = (l: string) => l === " " || guessed.includes(l) || lost;
 
   function guess(letter: string) {
     if (over || guessed.includes(letter)) return;
@@ -79,15 +138,10 @@ export function Hangman() {
     if (/^[A-Z]$/.test(letter)) guess(letter);
   }
 
-  function restart() {
-    setWord(randomCity());
-    setGuessed([]);
-  }
-
   const message = won
     ? t("hangman.won")
     : lost
-      ? t("hangman.lost", { word })
+      ? t("hangman.lost", { word: secret })
       : t("hangman.prompt", { left: MAX_WRONG - wrong });
 
   return (
@@ -102,15 +156,15 @@ export function Hangman() {
       </p>
       <Figure wrong={wrong} />
       <p
-        className="font-mono text-2xl tracking-[0.35em] text-amber-200 sm:text-3xl"
-        aria-label={`Word: ${word
+        className="font-mono text-2xl tracking-[0.35em] whitespace-pre-wrap text-amber-200 sm:text-3xl"
+        aria-label={`Word: ${secret
           .split("")
-          .map((l) => (guessed.includes(l) || lost ? l : "blank"))
+          .map((l) => (l === " " ? "space" : shown(l) ? l : "blank"))
           .join(", ")}`}
       >
-        {word
+        {secret
           .split("")
-          .map((l) => (guessed.includes(l) || lost ? l : "_"))
+          .map((l) => (shown(l) ? l : "_"))
           .join("")}
       </p>
       <div className="flex max-w-md flex-wrap justify-center gap-1.5">
@@ -124,7 +178,7 @@ export function Hangman() {
               disabled={used || over}
               className={`size-9 rounded-md border text-sm font-semibold transition ${
                 used
-                  ? word.includes(l)
+                  ? secret.includes(l)
                     ? "border-emerald-300/50 bg-emerald-300/20 text-emerald-200"
                     : "border-rose-300/40 bg-rose-300/10 text-rose-200/60"
                   : "border-white/20 bg-white/10 text-white enabled:hover:bg-white/20"
@@ -135,7 +189,11 @@ export function Hangman() {
           );
         })}
       </div>
-      <button type="button" onClick={restart} className={secondaryButton}>
+      <button
+        type="button"
+        onClick={() => setWord(null)}
+        className={secondaryButton}
+      >
         {t("hangman.newWord")}
       </button>
     </div>

@@ -1,6 +1,6 @@
-# India Trip Planner: AI Developers Workshop starter
+# World Trip Planner: AI Developers Workshop starter
 
-The starter app for the [AI Developers Workshop](https://shashankbl.github.io/ai_developer_workshop/). Over two days you'll turn this "Coming soon" page into a multi-agent trip planner for India, one milestone at a time.
+The starter app for the [AI Developers Workshop](https://shashankbl.github.io/ai_developer_workshop/). Over two days you'll turn this "Coming soon" page into a multi-agent trip planner, one milestone at a time. It started with trips across India and now plans trips anywhere in the world.
 
 > **Think of it like a restaurant opening its doors with a "Coming soon" sign.** Nothing is on the menu yet, but the kitchen, the address and the front door all work. Every feature you build later is just a change to a place that already exists: push, and it's live.
 
@@ -48,7 +48,7 @@ flowchart LR
    ```bash
    npm run dev
    ```
-5. **See it.** Open [http://localhost:3000](http://localhost:3000). You should see **India Trip Planner** with a **Games** section, the quote and joke buttons and a **Plan your trip** form.
+5. **See it.** Open [http://localhost:3000](http://localhost:3000). You should see **World Trip Planner** with a **Games** section, the quote and joke buttons and a **Plan your trip** form.
    Click **💬 Show me a quote**. A quote with **✓ Gemini is connected** means your key works.
 
 ### Put it online

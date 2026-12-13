@@ -4,9 +4,9 @@ import type { Messages } from "./en";
 const de: Messages = {
   "lang.label": "Sprache",
   "page.workshop": "Workshop für KI-Entwickler",
-  "page.title": "Indien-Reiseplaner",
+  "page.title": "Weltreiseplaner",
   "page.tagline":
-    "Ein Multi-Agenten-Assistent, der realistische Reisen durch ganz Indien plant.",
+    "Ein Multi-Agenten-Assistent, der realistische Reisen überall auf der Welt plant.",
   "page.badge":
     "✨ Jetzt werden Reisen geplant: Probiere das Formular unten aus",
   "page.changelog": "Änderungsprotokoll",
@@ -19,7 +19,8 @@ const de: Messages = {
   "joke.button": "😄 Erzähl mir einen Witz",
   "trip.heading": "Plane deine Reise",
   "trip.startCity": "Startort",
-  "trip.region": "Region oder Städte",
+  "trip.destination": "Reiseziel",
+  "trip.destinationPlaceholder": "Japan: Kyoto und Osaka",
   "trip.month": "Monat",
   "trip.monthPlaceholder": "Monat wählen",
   "trip.days": "Tage (1–{max})",
@@ -81,10 +82,16 @@ const de: Messages = {
   "rps.result": "Du: {you} · Computer: {cpu} · {result}",
   "rps.score": "Siege {wins} · Niederlagen {losses} · Unentschieden {draws}",
   "rps.reset": "Punkte zurücksetzen",
-  "hangman.prompt": "Errate die indische Stadt · noch {left} Fehlversuche",
+  "hangman.prompt": "Errate das geheime Wort · noch {left} Fehlversuche",
   "hangman.won": "🎉 Richtig!",
   "hangman.lost": "😢 Keine Versuche mehr. Es war {word}.",
   "hangman.newWord": "Neues Wort",
+  "hangman.setup":
+    "Spieler 1: Tippe ein geheimes Wort, das Spieler 2 erraten soll.",
+  "hangman.secretLabel": "Geheimes Wort",
+  "hangman.hideHint": "Lass Spieler 2 nicht zusehen, während du tippst.",
+  "hangman.start": "Raten beginnen",
+  "hangman.invalid": "Verwende 2–20 Buchstaben A–Z. Leerzeichen sind erlaubt.",
   "four.turn": "Du bist dran: Wähle eine Spalte für deinen 🟡.",
   "snake.ready": "Drücke Start und steuere dann mit den Pfeiltasten oder WASD.",
   "kite.ready":

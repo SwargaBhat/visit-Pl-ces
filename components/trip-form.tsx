@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
-import { DayCard } from "@/components/day-card";
+import { DayCard, currencySymbol } from "@/components/day-card";
 import { useT } from "@/components/i18n/language-provider";
 import {
   CURRENCIES,
@@ -24,13 +24,19 @@ type Result =
 
 const initialValues: Record<Field, string> = {
   startCity: "Mangalore, Karnataka",
-  region: "",
+  destination: "",
   month: "",
   days: "",
   travelers: "",
   currency: "USD",
   budget: "",
   interests: "",
+};
+
+// Example budgets only where we already had one, so we don't imply exchange rates.
+const EXAMPLE_BUDGET: Record<string, string | undefined> = {
+  USD: "1800",
+  INR: "150000",
 };
 
 /** Empty box → undefined (so the message says "Enter…"), otherwise a number. */
@@ -134,12 +140,12 @@ export function TripForm() {
           errors={errors.startCity}
         />
         <TextField
-          id="region"
-          label={t("trip.region")}
-          placeholder="Rajasthan"
-          value={values.region}
+          id="destination"
+          label={t("trip.destination")}
+          placeholder={t("trip.destinationPlaceholder")}
+          value={values.destination}
           onChange={update}
-          errors={errors.region}
+          errors={errors.destination}
         />
 
         <FieldShell id="month" label={t("trip.month")} errors={errors.month}>
@@ -193,7 +199,7 @@ export function TripForm() {
           >
             {CURRENCIES.map((c) => (
               <option key={c} value={c}>
-                {c === "USD" ? "USD ($)" : "INR (₹)"}
+                {c} ({currencySymbol(c, lang)})
               </option>
             ))}
           </select>
@@ -202,9 +208,9 @@ export function TripForm() {
         <TextField
           id="budget"
           label={t("trip.budget", {
-            symbol: values.currency === "INR" ? "₹" : "$",
+            symbol: currencySymbol(values.currency as Currency, lang),
           })}
-          placeholder={values.currency === "INR" ? "150000" : "1800"}
+          placeholder={EXAMPLE_BUDGET[values.currency]}
           inputMode="numeric"
           value={values.budget}
           onChange={update}
