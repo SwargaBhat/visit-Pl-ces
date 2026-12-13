@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/test-resolve.mjs \"tests/**/*.test.ts\""
+    "test": "node --test --test-timeout=10000 --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/test-resolve.mjs \"tests/**/*.test.ts\"",
+    "agent": "node --env-file-if-exists=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/test-resolve.mjs scripts/try-agent.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.139",

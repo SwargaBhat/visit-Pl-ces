@@ -1,17 +1,14 @@
-import { google } from "@ai-sdk/google";
-import { NoObjectGeneratedError, generateObject } from "ai";
+import { NoObjectGeneratedError, NoOutputGeneratedError } from "ai";
 import { z } from "zod";
-import { englishNameOf } from "@/lib/i18n/languages";
-import { Itinerary, TripRequest } from "@/lib/itinerary";
+import { AllAgentsFailedError, planTrip } from "@/lib/agents";
+import { TripRequest } from "@/lib/itinerary";
 import {
   MISSING_KEY_MESSAGE,
   describeGeminiError,
   hasGeminiKey,
 } from "@/lib/gemini-errors";
-import { GEMINI_MODEL } from "@/lib/model";
-import { TRIP_PLANNER_SYSTEM_PROMPT } from "@/lib/prompts";
 
-// A full itinerary takes longer than a quick check; give the function time.
+// Four agents in parallel, then the composer: give the function time.
 export const maxDuration = 60;
 
 const TIMEOUT_MS = 55_000;
@@ -19,9 +16,10 @@ const TIMEOUT_MS = 55_000;
 /**
  * POST /api/plan
  *
- * Takes the trip form (TripRequest), asks Gemini for a day-by-day plan with
- * structured output, and returns it as an Itinerary. Server-only: the key
- * is read here and never sent to the browser.
+ * Takes the trip form (TripRequest) and runs the M2 multi-agent planner:
+ * season, logistics, budget and culture agents in parallel, then a composer
+ * that returns the Itinerary (lib/agents). Server-only: the key is read on
+ * the server and never sent to the browser.
  */
 export async function POST(request: Request) {
   let body: unknown;
@@ -50,30 +48,23 @@ export async function POST(request: Request) {
     return Response.json({ error: MISSING_KEY_MESSAGE }, { status: 503 });
   }
 
-  const prompt = [
-    "Plan this trip:",
-    `- Starting city: ${trip.startCity}`,
-    `- Destination: ${trip.destination}`,
-    `- Month: ${trip.month}`,
-    `- Days: ${trip.days}`,
-    `- Travelers: ${trip.travelers}`,
-    `- Total budget: ${trip.budget} ${trip.currency}`,
-    `- Interests: ${trip.interests}`,
-    `- Currency for all costs: ${trip.currency}`,
-    `- Language for all text: ${englishNameOf(trip.language)}`,
-  ].join("\n");
-
   try {
-    const { object } = await generateObject({
-      model: google(GEMINI_MODEL),
-      schema: Itinerary,
-      system: TRIP_PLANNER_SYSTEM_PROMPT,
-      prompt,
+    const { itinerary } = await planTrip(trip, {
       abortSignal: AbortSignal.timeout(TIMEOUT_MS),
     });
-    return Response.json({ itinerary: object, currency: trip.currency });
+    return Response.json({ itinerary, currency: trip.currency });
   } catch (error) {
-    if (NoObjectGeneratedError.isInstance(error)) {
+    // No agent answered: report why the first one failed (e.g. a bad key).
+    if (error instanceof AllAgentsFailedError) {
+      return Response.json(
+        { error: describeGeminiError(error.cause) },
+        { status: 502 },
+      );
+    }
+    if (
+      NoObjectGeneratedError.isInstance(error) ||
+      NoOutputGeneratedError.isInstance(error)
+    ) {
       return Response.json(
         { error: "Couldn't build a plan this time. Please try again." },
         { status: 502 },

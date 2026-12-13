@@ -16,6 +16,16 @@ type ChangelogEntry = {
 // Newest first. Add an entry here each time you finish a milestone.
 const changelog: ChangelogEntry[] = [
   {
+    milestone: "M2",
+    title: "Multi-agent planner",
+    changes: [
+      "Four agents plan in parallel: season (weather, crowds, hazards), logistics (bases and travel times), budget (cost ranges and a verdict) and culture (sights, food, etiquette, events)",
+      "A composer combines their reports into the day-by-day plan, in your language",
+      "If one agent fails or is slow, the plan is still made from the other three",
+      "npm run agent lets you try each agent on its own; npm test checks them with fakes",
+    ],
+  },
+  {
     milestone: "Extra",
     title: "Currency calculator",
     changes: [

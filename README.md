@@ -110,7 +110,7 @@ ai-app-starter/
 │   ├── globals.css           # Tailwind CSS setup and colours
 │   └── api/
 │       ├── health/route.ts   # GET /api/health: checks your Gemini key (server only)
-│       ├── plan/route.ts     # POST /api/plan: trip form → Gemini itinerary (server only)
+│       ├── plan/route.ts     # POST /api/plan: trip form → 4 agents in parallel → composer → itinerary (server only)
 │       ├── chat/route.ts     # POST /api/chat: follow-up questions, streamed answers (server only)
 │       ├── rates/route.ts    # GET /api/rates: live exchange rates, cached for hours (no key)
 │       ├── quote/route.ts    # POST /api/quote: quote + Gemini travel note (server only)
@@ -130,6 +130,7 @@ ai-app-starter/
 │   └── rangoli.tsx           # Decorative rangoli art for the landing page
 ├── lib/
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
+│   ├── agents/               # M2: season, logistics, budget, culture agents + composer (server only)
 │   ├── prompts.ts            # System prompts: the trip planner and the follow-up chat
 │   ├── currency.ts           # Exchange rates: Zod schemas and convert()
 │   ├── chat.ts               # Zod schema for chat requests (trip, plan, messages)
@@ -166,6 +167,7 @@ A menu in the top-right corner switches the site between 27 languages (English b
 | `npm run start` | Serves the production build locally (after `npm run build`) |
 | `npm run lint` | Checks the code for common mistakes |
 | `npm test` | Runs the automated checks in `tests/` (no key needed, no AI calls) |
+| `npm run agent -- season` | Runs one planning agent (or `composer` for all of them) on a sample trip and prints what it returns. Uses your key from `.env.local` |
 
 ## Checking the Gemini connection
 

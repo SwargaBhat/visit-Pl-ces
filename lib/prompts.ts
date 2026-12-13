@@ -3,7 +3,8 @@
  */
 
 /**
- * System prompt for the trip planner (POST /api/plan).
+ * The planner brief (POST /api/plan). Since M2 the composer in
+ * lib/agents/composer.ts builds on it to combine the four agents' reports.
  *
  * The first paragraph is the planner brief, word for word except two
  * phrases widened from India to anywhere in the world (see
