@@ -17,6 +17,17 @@ type ChangelogEntry = {
 const changelog: ChangelogEntry[] = [
   {
     milestone: "M2",
+    title: "Seven specialist experts",
+    changes: [
+      "Seven experts now plan in parallel: weather, transport, accommodation, food, sites, activities and budget",
+      "Plans name where to stay, airport transfers and passes, dishes to try, sights at their best time of day, and rainy-day options",
+      "Food advice respects vegetarian travelers; sights and stays include access notes for seniors",
+      "If some experts fail, the plan still arrives with a tip saying which advice is more general",
+      'Fixed: the trip chat now finishes cleanly, and a busy Gemini shows "wait a minute" instead of a vague error',
+    ],
+  },
+  {
+    milestone: "M2",
     title: "Multi-agent planner",
     changes: [
       "Four agents plan in parallel: season (weather, crowds, hazards), logistics (bases and travel times), budget (cost ranges and a verdict) and culture (sights, food, etiquette, events)",

@@ -4,7 +4,7 @@
 
 /**
  * The planner brief (POST /api/plan). Since M2 the composer in
- * lib/agents/composer.ts builds on it to combine the four agents' reports.
+ * lib/agents/composer.ts builds on it to combine the seven experts' reports.
  *
  * The first paragraph is the planner brief, word for word except two
  * phrases widened from India to anywhere in the world (see

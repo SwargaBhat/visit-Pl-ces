@@ -1,19 +1,19 @@
 # Spec: Transport expert
 
-**Milestone:** M2 extension (7 specialists) · **Status:** Draft · **Order:** 2 of 7 (weather → transport → accommodation → food → sites → activities → team)
+**Milestone:** M2 extension (7 specialists) · **Status:** Approved · **Order:** 2 of 7 (weather → transport → accommodation → food → sites → activities → team)
 
 ## 1. Why
 As a traveler, I want a realistic route and clear advice on getting there and getting around (passes, airport transfers, what to book ahead), so that travel days work and I don't waste hours or money on the wrong tickets.
 
 ## 2. Done when
 <!-- Drafted by the AI from your request: edit freely. -->
-- [ ] `npm run agent -- transport` shows a transport plan for the sample Japan trip. It has everything today's logistics agent gives (arrival, bases with nights, legs with hours, departure, pace, warnings), plus:
+- [x] `npm run agent -- transport` shows a transport plan for the sample Japan trip. It has everything today's logistics agent gives (arrival, bases with nights, legs with hours, departure, pace, warnings), plus:
   - **airport transfers**;
   - **local transport per city**;
   - **passes or cards worth buying**;
   - **what to book ahead**.
-- [ ] The over-packed India request still gets pace `packed` and a warning to drop stops. Nights still never exceed the days; if they do, a warning is added.
-- [ ] A bad model reply fails the Zod check with a clear error.
+- [x] The over-packed India request still gets pace `packed` and a warning to drop stops. Nights still never exceed the days; if they do, a warning is added. *(Tried: Delhi only for 3 nights, pace packed, a warning that the other three stops were dropped.)*
+- [x] A bad model reply fails the Zod check with a clear error.
 
 ## 3. Not now
 - Timetables, live prices or bookings
@@ -43,10 +43,10 @@ As a traveler, I want a realistic route and clear advice on getting there and ge
 
 ## 5. Tasks
 <!-- One at a time. Run `npm run lint`, `npm test` and `npm run build` after each. -->
-- [ ] 1. Create `transport.ts` from `logistics.ts` with the new fields, plus the tests.
-- [ ] 2. Try it on Japan, Rajasthan in December and the over-packed request, then adjust.
+- [x] 1. Create `transport.ts` from `logistics.ts` with the new fields, plus the tests.
+- [x] 2. Try it on Japan, Rajasthan in December and the over-packed request, then adjust. *(First run: "book ahead" listed hotels and the warnings mentioned the budget. The prompt now says to book only transport and to warn only about the route and time; the second run was clean. Each run took 2–6 s.)*
 
 ## 6. Check
-- [ ] Every line in "Done when" is true
-- [ ] `docs/critic-checklist.md` passes (known gap: travel times are model estimates; no data file)
-- [ ] `npm run lint`, `npm test` and `npm run build` pass
+- [x] Every line in "Done when" is true
+- [x] `docs/critic-checklist.md` passes (known gap: travel times are model estimates; no data file)
+- [x] `npm run lint`, `npm test` and `npm run build` pass

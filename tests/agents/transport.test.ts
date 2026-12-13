@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
-  LogisticsPlan,
-  buildLogisticsPrompt,
+  TransportPlan,
+  buildTransportPrompt,
   checkNights,
   totalNights,
-} from "@/lib/agents/logistics";
+} from "@/lib/agents/transport";
 import { SAMPLE_TRIPS } from "./samples";
 
-const plan: LogisticsPlan = {
+const plan: TransportPlan = {
   arrival: {
     from: "Mangalore",
     to: "Kyoto",
@@ -30,29 +30,51 @@ const plan: LogisticsPlan = {
     },
   ],
   departure: null,
-  localTransport: ["IC card for trains and buses"],
+  airportTransfers: [
+    { city: "Kyoto", how: "Haruka express from Kansai Airport", hours: 1.5 },
+  ],
+  localTransport: [
+    { city: "Kyoto", options: ["Buses and subway with an IC card"] },
+    { city: "Osaka", options: ["Subway with an IC card"] },
+  ],
+  passes: [
+    { name: "ICOCA card", worthIt: "Yes: one tap for every train and bus." },
+  ],
+  bookAhead: ["Haruka seats in cherry-blossom season"],
   pace: "moderate",
   warnings: [],
   confidence: "high",
 };
 
-describe("logistics agent", () => {
+describe("transport expert", () => {
   it("accepts a well-formed plan", () => {
-    assert.equal(LogisticsPlan.safeParse(plan).success, true);
+    assert.equal(TransportPlan.safeParse(plan).success, true);
   });
 
   it("rejects impossible journeys and stays", () => {
     const backwards = { ...plan, arrival: { ...plan.arrival, hours: -2 } };
-    assert.equal(LogisticsPlan.safeParse(backwards).success, false);
+    assert.equal(TransportPlan.safeParse(backwards).success, false);
     const noNights = {
       ...plan,
       bases: [{ city: "Kyoto", nights: 0, why: "x" }],
     };
-    assert.equal(LogisticsPlan.safeParse(noNights).success, false);
+    assert.equal(TransportPlan.safeParse(noNights).success, false);
     assert.equal(
-      LogisticsPlan.safeParse({ ...plan, bases: [] }).success,
+      TransportPlan.safeParse({ ...plan, bases: [] }).success,
       false,
     );
+  });
+
+  it("needs each city's options as a list and a positive transfer time", () => {
+    assert.equal(
+      TransportPlan.safeParse({ ...plan, localTransport: ["IC card"] }).success,
+      false,
+    );
+    const instant = {
+      ...plan,
+      airportTransfers: [{ city: "Kyoto", how: "Train", hours: 0 }],
+    };
+    assert.equal(TransportPlan.safeParse(instant).success, false);
   });
 
   it("counts nights across bases", () => {
@@ -67,7 +89,7 @@ describe("logistics agent", () => {
   });
 
   it("gives the model every trip detail it needs", () => {
-    const prompt = buildLogisticsPrompt(SAMPLE_TRIPS.japan);
+    const prompt = buildTransportPrompt(SAMPLE_TRIPS.japan);
     for (const part of [
       "Mangalore",
       "Japan: Kyoto and Osaka",

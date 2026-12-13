@@ -5,7 +5,7 @@ import type { TripRequest } from "@/lib/itinerary";
 import { GEMINI_MODEL } from "@/lib/model";
 
 /*
- * Shared by the four M2 agents and the composer. Server-only: import these
+ * Shared by the seven M2 experts and the composer. Server-only: import these
  * from app/api/** (through lib/agents/index.ts) or scripts, never from a
  * "use client" component.
  */

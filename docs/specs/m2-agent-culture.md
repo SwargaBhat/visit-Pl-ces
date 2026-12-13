@@ -1,5 +1,7 @@
 # Spec: Culture agent
 
+> **Superseded** by the food, sites and activities experts ([m2-expert-sites.md](m2-expert-sites.md)). The code now lives in `lib/agents/food.ts`, `sites.ts` and `activities.ts`; this spec is kept as a record.
+
 **Milestone:** M2 (multi-agent planner) · **Status:** Approved · **Order:** 4 of 5 (season → logistics → budget → culture → composer)
 
 ## 1. Why

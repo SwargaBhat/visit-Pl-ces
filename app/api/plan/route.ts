@@ -8,7 +8,7 @@ import {
   hasGeminiKey,
 } from "@/lib/gemini-errors";
 
-// Four agents in parallel, then the composer: give the function time.
+// Seven experts in parallel, then the composer: give the function time.
 export const maxDuration = 60;
 
 const TIMEOUT_MS = 55_000;
@@ -17,8 +17,8 @@ const TIMEOUT_MS = 55_000;
  * POST /api/plan
  *
  * Takes the trip form (TripRequest) and runs the M2 multi-agent planner:
- * season, logistics, budget and culture agents in parallel, then a composer
- * that returns the Itinerary (lib/agents). Server-only: the key is read on
+ * weather, transport, accommodation, food, sites, activities and budget
+ * experts in parallel, then a composer that returns the Itinerary (lib/agents). Server-only: the key is read on
  * the server and never sent to the browser.
  */
 export async function POST(request: Request) {

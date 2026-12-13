@@ -1,13 +1,13 @@
 # Spec: Sites expert
 
-**Milestone:** M2 extension (7 specialists) · **Status:** Draft · **Order:** 5 of 7 (weather → transport → accommodation → food → sites → activities → team)
+**Milestone:** M2 extension (7 specialists) · **Status:** Approved · **Order:** 5 of 7 (weather → transport → accommodation → food → sites → activities → team)
 
 ## 1. Why
 As a traveler, I want the places most worth seeing for my interests, with how long they take, the best time to go and how to behave there, so that my days include the right sights at the right time, respectfully.
 
 ## 2. Done when
 <!-- Drafted by the AI from your request: edit freely. -->
-- [ ] `npm run agent -- sites` shows a sites guide for the sample Japan trip. It has 4–12 **sites**. Each has:
+- [x] `npm run agent -- sites` shows a sites guide for the sample Japan trip. It has 4–12 **sites**. Each has:
   - the city;
   - why it suits these travelers;
   - which interest it matches;
@@ -16,9 +16,9 @@ As a traveler, I want the places most worth seeing for my interests, with how lo
   - an **access note**.
 
   It also gives **etiquette** and a few useful **phrases**.
-- [ ] With the interests "forts", Rajasthan's sites are mostly forts and palaces.
-- [ ] For a senior who walks slowly, the access notes are specific ("long steep ramp; jeep available").
-- [ ] A bad model reply fails the Zod check with a clear error.
+- [x] With the interests "forts", Rajasthan's sites are mostly forts and palaces. *(Tried: Amber, Nahargarh and Jaigarh forts, and the City Palace.)*
+- [x] For a senior who walks slowly, the access notes are specific ("long steep ramp; jeep available").
+- [x] A bad model reply fails the Zod check with a clear error.
 
 ## 3. Not now
 - Opening hours, ticket prices or bookings
@@ -59,10 +59,10 @@ As a traveler, I want the places most worth seeing for my interests, with how lo
 
 ## 5. Tasks
 <!-- One at a time. Run `npm run lint`, `npm test` and `npm run build` after each. -->
-- [ ] 1. The schema, prompt and builder, plus tests.
-- [ ] 2. `runSitesAgent`. Try it on Japan, Rajasthan in December (senior, forts) and Japan with hiking, then adjust.
+- [x] 1. The schema, prompt and builder, plus tests.
+- [x] 2. `runSitesAgent`. Try it on Japan, Rajasthan in December (senior, forts) and Japan with hiking, then adjust. *(First run: food markets appeared, overlapping the food expert, and Jodhpur, about 5 h away, was in a 3-day Jaipur trip. The prompt now leaves food to the food expert and keeps trips of 3 days or fewer around one city. Second run was clean. Hiking gave Fushimi Inari, the Arashiyama monkey park and Minoh. Runs took 3–17 s.)*
 
 ## 6. Check
-- [ ] Every line in "Done when" is true
-- [ ] `docs/critic-checklist.md` passes
-- [ ] `npm run lint`, `npm test` and `npm run build` pass
+- [x] Every line in "Done when" is true
+- [x] `docs/critic-checklist.md` passes
+- [x] `npm run lint`, `npm test` and `npm run build` pass

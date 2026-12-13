@@ -144,11 +144,18 @@ export async function POST(request: Request) {
     },
     async pull(controller) {
       try {
-        const next = await parts.next();
-        if (next.done || next.value.type === "error") {
-          controller.close();
-        } else if (next.value.type === "text-delta") {
-          controller.enqueue(encoder.encode(next.value.text));
+        // Skip non-text parts (step and finish markers): a pull that sends
+        // nothing isn't called again, and the answer would never end.
+        while (true) {
+          const next = await parts.next();
+          if (next.done || next.value.type === "error") {
+            controller.close();
+            return;
+          }
+          if (next.value.type === "text-delta") {
+            controller.enqueue(encoder.encode(next.value.text));
+            return;
+          }
         }
       } catch {
         // A failure part-way through: end the answer where it got to.

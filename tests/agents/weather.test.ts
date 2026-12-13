@@ -1,17 +1,18 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
-  SeasonReport,
+  WeatherReport,
   applyAssumptionRule,
-  buildSeasonPrompt,
-} from "@/lib/agents/season";
+  buildWeatherPrompt,
+} from "@/lib/agents/weather";
 import { SAMPLE_TRIPS } from "./samples";
 
-const report: SeasonReport = {
+const report: WeatherReport = {
   assumedPlace: null,
   summary: "Spring: mild days and cherry blossoms.",
   weather: "Mostly dry and sunny, occasional showers.",
   temperatureC: { min: 9, max: 20 },
+  byArea: [],
   season: "peak",
   crowds: "high",
   hazards: [],
@@ -22,35 +23,61 @@ const report: SeasonReport = {
   caveats: ["Blossom timing varies by a week or two each year."],
 };
 
-describe("season agent", () => {
+describe("weather expert", () => {
   it("accepts a well-formed report", () => {
-    assert.equal(SeasonReport.safeParse(report).success, true);
+    assert.equal(WeatherReport.safeParse(report).success, true);
   });
 
   it("allows no temperature range for places that vary too much", () => {
     assert.equal(
-      SeasonReport.safeParse({ ...report, temperatureC: null }).success,
+      WeatherReport.safeParse({ ...report, temperatureC: null }).success,
       true,
+    );
+  });
+
+  it("accepts different weather for different areas", () => {
+    const split = {
+      ...report,
+      byArea: [
+        {
+          area: "Rajasthan",
+          conditions: "Hot and humid, scattered monsoon showers",
+          temperatureC: { min: 27, max: 36 },
+        },
+        {
+          area: "Kerala",
+          conditions: "Heavy monsoon rain most days",
+          temperatureC: null,
+        },
+      ],
+    };
+    assert.equal(WeatherReport.safeParse(split).success, true);
+    assert.equal(
+      WeatherReport.safeParse({
+        ...report,
+        byArea: [{ area: "Kerala" }],
+      }).success,
+      false,
     );
   });
 
   it("rejects unknown season, crowd or confidence values", () => {
     assert.equal(
-      SeasonReport.safeParse({ ...report, season: "summer" }).success,
+      WeatherReport.safeParse({ ...report, season: "summer" }).success,
       false,
     );
     assert.equal(
-      SeasonReport.safeParse({ ...report, crowds: "huge" }).success,
+      WeatherReport.safeParse({ ...report, crowds: "huge" }).success,
       false,
     );
     assert.equal(
-      SeasonReport.safeParse({ ...report, confidence: "sure" }).success,
+      WeatherReport.safeParse({ ...report, confidence: "sure" }).success,
       false,
     );
   });
 
   it("gives the model every trip detail it needs", () => {
-    const prompt = buildSeasonPrompt(SAMPLE_TRIPS.japan);
+    const prompt = buildWeatherPrompt(SAMPLE_TRIPS.japan);
     for (const part of [
       "Japan: Kyoto and Osaka",
       "April",

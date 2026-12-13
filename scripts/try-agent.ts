@@ -1,6 +1,6 @@
-// Dev tool: run one M2 agent on a sample trip and print what it returns.
+// Dev tool: run one M2 expert on a sample trip and print what it returns.
 //   npm run agent -- <agent> [sample]
-//   e.g. npm run agent -- season rajasthan-july
+//   e.g. npm run agent -- weather rajasthan-july
 // Reads the key from .env.local (Node's --env-file); never prints it.
 import { SAMPLE_TRIPS, type SampleName } from "@/tests/agents/samples";
 
@@ -11,12 +11,17 @@ type Runner = (
 
 // Each agent is registered here as it is built.
 const AGENTS: Record<string, () => Promise<Runner>> = {
-  season: async () => (await import("@/lib/agents/season")).runSeasonAgent,
-  logistics: async () =>
-    (await import("@/lib/agents/logistics")).runLogisticsAgent,
+  weather: async () => (await import("@/lib/agents/weather")).runWeatherAgent,
+  transport: async () =>
+    (await import("@/lib/agents/transport")).runTransportAgent,
+  accommodation: async () =>
+    (await import("@/lib/agents/accommodation")).runAccommodationAgent,
+  food: async () => (await import("@/lib/agents/food")).runFoodAgent,
+  sites: async () => (await import("@/lib/agents/sites")).runSitesAgent,
+  activities: async () =>
+    (await import("@/lib/agents/activities")).runActivitiesAgent,
   budget: async () => (await import("@/lib/agents/budget")).runBudgetAgent,
-  culture: async () => (await import("@/lib/agents/culture")).runCultureAgent,
-  // The whole pipeline: four agents in parallel, then the composer.
+  // The whole pipeline: seven experts in parallel, then the composer.
   composer: async () => async (trip, options) =>
     (await import("@/lib/agents")).planTrip(trip, options),
 };

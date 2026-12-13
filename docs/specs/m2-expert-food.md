@@ -1,21 +1,21 @@
 # Spec: Food expert
 
-**Milestone:** M2 extension (7 specialists) · **Status:** Draft · **Order:** 4 of 7 (weather → transport → accommodation → food → sites → activities → team)
+**Milestone:** M2 extension (7 specialists) · **Status:** Approved · **Order:** 4 of 7 (weather → transport → accommodation → food → sites → activities → team)
 
 ## 1. Why
 As a traveler, I want to know what to eat, where and how (local dishes, food areas and markets, meal customs, vegetarian options), so that food becomes a highlight of the trip rather than a guess.
 
 ## 2. Done when
 <!-- Drafted by the AI from your request: edit freely. -->
-- [ ] `npm run agent -- food` shows a food guide for the sample Japan trip. It has:
+- [x] `npm run agent -- food` shows a food guide for the sample Japan trip. It has:
   - **dishes to try**, each with where and a note;
   - **food areas or markets**;
   - **meal customs** (timing, reservations, tipping);
   - **dietary notes**, such as how easy vegetarian, vegan, halal or Jain food is to find;
   - a confidence level.
-- [ ] When the interests include food, the guide is fuller (up to 10 dishes).
-- [ ] When the travelers mention "vegetarian", the dishes and dietary notes respect that.
-- [ ] A bad model reply fails the Zod check with a clear error.
+- [x] When the interests include food, the guide is fuller (up to 10 dishes). *(Japan, with food as an interest: 9 dishes. Rajasthan, without it: 6.)*
+- [x] When the travelers mention "vegetarian", the dishes and dietary notes respect that.
+- [x] A bad model reply fails the Zod check with a clear error.
 
 ## 3. Not now
 - Named restaurant bookings, opening hours or menus
@@ -54,10 +54,10 @@ As a traveler, I want to know what to eat, where and how (local dishes, food are
 
 ## 5. Tasks
 <!-- One at a time. Run `npm run lint`, `npm test` and `npm run build` after each. -->
-- [ ] 1. The schema, prompt and builder, plus tests and the new sample.
-- [ ] 2. `runFoodAgent`. Try it on Japan, Japan with a vegetarian traveler, and Rajasthan, then adjust.
+- [x] 1. The schema, prompt and builder, plus tests and the new sample.
+- [x] 2. `runFoodAgent`. Try it on Japan, Japan with a vegetarian traveler, and Rajasthan, then adjust. *(First run: the vegetarian got takoyaki with no alternative, one dish was tagged both vegetarian and contains-meat, Rajasthan listed Mangalore dishes, and 8 dishes came back without a food interest. Fixes: destination-only dishes, an alternative in the note for every dish a vegetarian can't eat, 3–6 dishes without a food interest, and a code rule, `fixDietaryTags`, that drops vegetarian or vegan from any dish that contains meat or fish. Second run was clean. Runs took 3–13 s; one took 44.5 s.)*
 
 ## 6. Check
-- [ ] Every line in "Done when" is true
-- [ ] `docs/critic-checklist.md` passes
-- [ ] `npm run lint`, `npm test` and `npm run build` pass
+- [x] Every line in "Done when" is true
+- [x] `docs/critic-checklist.md` passes
+- [x] `npm run lint`, `npm test` and `npm run build` pass

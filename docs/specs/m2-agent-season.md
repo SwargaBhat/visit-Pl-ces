@@ -1,5 +1,7 @@
 # Spec: Season agent
 
+> **Superseded** by the weather expert ([m2-expert-weather.md](m2-expert-weather.md)). The code now lives in `lib/agents/weather.ts`; this spec is kept as a record.
+
 **Milestone:** M2 (multi-agent planner) · **Status:** Approved · **Order:** 1 of 5 (season → logistics → budget → culture → composer)
 
 ## 1. Why

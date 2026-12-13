@@ -1,17 +1,17 @@
 # Spec: Accommodation expert
 
-**Milestone:** M2 extension (7 specialists) · **Status:** Draft · **Order:** 3 of 7 (weather → transport → accommodation → food → sites → activities → team)
+**Milestone:** M2 extension (7 specialists) · **Status:** Approved · **Order:** 3 of 7 (weather → transport → accommodation → food → sites → activities → team)
 
 ## 1. Why
 As a traveler, I want to know which areas to stay in and what kind of place suits my group and budget, so that I pick a convenient, safe base and don't overpay or end up far from everything.
 
 ## 2. Done when
 <!-- Drafted by the AI from your request: edit freely. -->
-- [ ] `npm run agent -- accommodation` shows advice for the sample Japan trip. For each likely base city it gives 1–3 **areas to stay**, each with why and who it suits, a **type of stay** (hotel, ryokan, guesthouse…), a **price level**, and a **nightly range per room** in the trip's currency. It also gives booking tips.
-- [ ] For a senior who walks slowly, the advice mentions lifts, ground floors or step-free access.
-- [ ] For a family of 4, it suggests family rooms or apartments.
-- [ ] Every price is a range, marked as an estimate, and min ≤ max.
-- [ ] A bad model reply fails the Zod check with a clear error.
+- [x] `npm run agent -- accommodation` shows advice for the sample Japan trip. For each likely base city it gives 1–3 **areas to stay**, each with why and who it suits, a **type of stay** (hotel, ryokan, guesthouse…), a **price level**, and a **nightly range per room** in the trip's currency. It also gives booking tips.
+- [x] For a senior who walks slowly, the advice mentions lifts, ground floors or step-free access.
+- [x] For a family of 4, it suggests family rooms or apartments.
+- [x] Every price is a range, marked as an estimate, and min ≤ max.
+- [x] A bad model reply fails the Zod check with a clear error.
 
 ## 3. Not now
 - Naming or booking specific hotels, or live availability and prices
@@ -56,10 +56,10 @@ As a traveler, I want to know which areas to stay in and what kind of place suit
 
 ## 5. Tasks
 <!-- One at a time. Run `npm run lint`, `npm test` and `npm run build` after each. -->
-- [ ] 1. The schema, prompt and builder, plus tests.
-- [ ] 2. `runAccommodationAgent`. Try it on Japan, Rajasthan in December (senior) and Rajasthan in July (family), then adjust.
+- [x] 1. The schema, prompt and builder, plus tests.
+- [x] 2. `runAccommodationAgent`. Try it on Japan, Rajasthan in December (senior) and Rajasthan in July (family), then adjust. *(First run: no family rooms for the family of 4, tips about hiring cabs, and accessibility advice for the Japan couple, who did not need it. The prompt now asks for the room setup in `type`, fills accessibility only for seniors, children or limited mobility, and keeps tips to the stay. Second run: "hotel, family room or connecting rooms"; lifts and ground floors for the senior; Japan accessibility empty. Each run took 1.6–4.7 s; one run took 34.7 s; two failed with Gemini "high demand" and worked on retry.)*
 
 ## 6. Check
-- [ ] Every line in "Done when" is true
-- [ ] `docs/critic-checklist.md` passes (known gap: prices are model estimates)
-- [ ] `npm run lint`, `npm test` and `npm run build` pass
+- [x] Every line in "Done when" is true
+- [x] `docs/critic-checklist.md` passes (known gap: prices are model estimates)
+- [x] `npm run lint`, `npm test` and `npm run build` pass

@@ -1,5 +1,7 @@
 # Spec: Logistics agent
 
+> **Superseded** by the transport expert ([m2-expert-transport.md](m2-expert-transport.md)). The code now lives in `lib/agents/transport.ts`; this spec is kept as a record.
+
 **Milestone:** M2 (multi-agent planner) · **Status:** Approved · **Order:** 2 of 5 (season → logistics → budget → culture → composer)
 
 ## 1. Why

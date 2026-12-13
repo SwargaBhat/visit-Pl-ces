@@ -17,10 +17,13 @@ export function hasGeminiKey() {
  * request details.
  */
 export function describeGeminiError(error: unknown) {
-  const status =
-    typeof error === "object" && error !== null && "statusCode" in error
-      ? Number((error as { statusCode?: number }).statusCode)
-      : undefined;
+  // After retries the SDK wraps the last error (AI_RetryError.lastError).
+  const { statusCode, lastError } =
+    typeof error === "object" && error !== null
+      ? (error as { statusCode?: number; lastError?: { statusCode?: number } })
+      : {};
+  const raw = statusCode ?? lastError?.statusCode;
+  const status = raw === undefined ? undefined : Number(raw);
 
   if (status === 400 || status === 401 || status === 403) {
     return "Gemini rejected the API key. Check it in Google AI Studio and paste it again.";

@@ -47,9 +47,9 @@ Every feature starts from a one-page spec in `docs/specs/` (copied from `docs/sp
 - `npm run build`: production build (must pass with no key)
 - `npm run lint`: ESLint
 - `npm test`: automated checks (schemas, helpers, agents with fakes, every translation); no API key or model calls needed
-- `npm run agent -- <season|logistics|budget|culture|composer> [sample]`: runs one agent (or the whole pipeline) on a sample trip from `tests/agents/samples.ts` and prints the result; uses the key in `.env.local`, never prints it
+- `npm run agent -- <weather|transport|accommodation|food|sites|activities|budget|composer> [sample]`: runs one expert (or the whole pipeline) on a sample trip from `tests/agents/samples.ts` and prints the result; uses the key in `.env.local`, never prints it
 - `GET /api/health`: checks the Gemini key with one tiny call
-- `POST /api/plan`: turns the trip form into a day-by-day itinerary. Four agents in `lib/agents/` (season, logistics, budget, culture) run in parallel, then a composer returns the `Itinerary`; if one agent fails, the plan is built from the others (used by the home page's "Plan my trip" form)
+- `POST /api/plan`: turns the trip form into a day-by-day itinerary. Seven experts in `lib/agents/` (weather, transport, accommodation, food, sites, activities, budget) run in parallel, then a composer returns the `Itinerary`; if some experts fail, the plan is built from the others (used by the home page's "Plan my trip" form). Each plan makes 8 Gemini calls, so a free-tier key handles about one plan a minute
 - `POST /api/chat`: answers follow-up questions about the plan on screen, streamed as plain text (used by the "Ask about your trip" chat next to the itinerary)
 - `GET /api/rates`: today's exchange rates for the 10 currencies from ExchangeRate-API (free, no key), cached for hours on the server; no model call (used by the currency calculator and "Also show costs in")
 - `POST /api/quote`: picks a quote from `data/quotes.json` and asks Gemini for a travel note about it (used by the home page's "Show me a quote" button)

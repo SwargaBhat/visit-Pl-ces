@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { describeGeminiError } from "@/lib/gemini-errors";
 import { cleanWord } from "@/lib/hangman";
 import { CURRENCIES } from "@/lib/itinerary";
 import { currencySymbol, formatMoney, travelIcon } from "@/lib/money";
@@ -92,5 +93,19 @@ describe("cleanWord (Hangman secret word)", () => {
     assert.equal(cleanWord("café"), null);
     assert.equal(cleanWord("r2d2"), null);
     assert.equal(cleanWord("   "), null);
+  });
+});
+
+describe("describeGeminiError", () => {
+  it("explains a rate limit, even after the SDK's retries wrap it", () => {
+    const direct = { statusCode: 429 };
+    const wrapped = { name: "AI_RetryError", lastError: { statusCode: 429 } };
+    assert.match(describeGeminiError(direct), /rate limit/);
+    assert.match(describeGeminiError(wrapped), /rate limit/);
+  });
+
+  it("never repeats the raw error message", () => {
+    const message = describeGeminiError(new Error("details from the request"));
+    assert.equal(message, "Gemini call failed.");
   });
 });
