@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "@/components/i18n/language-provider";
 
 type JokeState =
   | { status: "idle" }
@@ -14,6 +15,7 @@ type JokeState =
  */
 export function JokeButton() {
   const [state, setState] = useState<JokeState>({ status: "idle" });
+  const { t, tMaybe } = useT();
 
   async function tellJoke() {
     setState({ status: "loading" });
@@ -27,15 +29,19 @@ export function JokeButton() {
       ) {
         setState({
           status: "error",
-          message: data.error ?? "Something went wrong. Try again.",
+          message: data.error ?? "common.error",
         });
         return;
       }
-      setState({ status: "done", setup: data.setup, punchline: data.punchline });
+      setState({
+        status: "done",
+        setup: data.setup,
+        punchline: data.punchline,
+      });
     } catch {
       setState({
         status: "error",
-        message: "Couldn't reach the server. Is it running?",
+        message: "common.offline",
       });
     }
   }
@@ -48,7 +54,7 @@ export function JokeButton() {
         disabled={state.status === "loading"}
         className="rounded-full bg-amber-300 px-6 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200 disabled:cursor-wait disabled:opacity-70"
       >
-        {state.status === "loading" ? "Thinking…" : "😄 Tell me a joke"}
+        {state.status === "loading" ? t("common.thinking") : t("joke.button")}
       </button>
 
       <div aria-live="polite" className="w-full">
@@ -58,11 +64,12 @@ export function JokeButton() {
             <p className="mt-2 font-semibold text-amber-200">
               {state.punchline}
             </p>
+            <p className="mt-2 text-xs text-white/40">{t("page.inEnglish")}</p>
           </figure>
         )}
         {state.status === "error" && (
           <p className="rounded-xl border border-rose-300/30 bg-rose-950/50 p-4 text-left text-sm text-rose-100 backdrop-blur-sm">
-            {state.message}
+            {tMaybe(state.message)}
           </p>
         )}
       </div>

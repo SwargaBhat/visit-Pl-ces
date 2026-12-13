@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language-provider";
 import { useState, type KeyboardEvent } from "react";
 import { secondaryButton, statusText } from "./styles";
 
@@ -59,6 +60,7 @@ function Figure({ wrong }: { wrong: number }) {
 
 /** Hangman with Indian city names. Tap the letters or type them. */
 export function Hangman() {
+  const { t } = useT();
   const [word, setWord] = useState(randomCity);
   const [guessed, setGuessed] = useState<string[]>([]);
 
@@ -83,10 +85,10 @@ export function Hangman() {
   }
 
   const message = won
-    ? "🎉 You got it!"
+    ? t("hangman.won")
     : lost
-      ? `😢 Out of guesses. It was ${word}.`
-      : `Guess the Indian city · ${MAX_WRONG - wrong} wrong guesses left`;
+      ? t("hangman.lost", { word })
+      : t("hangman.prompt", { left: MAX_WRONG - wrong });
 
   return (
     <div
@@ -134,7 +136,7 @@ export function Hangman() {
         })}
       </div>
       <button type="button" onClick={restart} className={secondaryButton}>
-        New word
+        {t("hangman.newWord")}
       </button>
     </div>
   );

@@ -118,6 +118,7 @@ ai-app-starter/
 │   │   ├── games-section.tsx #   Tabs: one game shown at a time
 │   │   └── …                 #   tic-tac-toe, memory-match, rock-paper-scissors, hangman,
 │   │                         #   four-in-a-row, snake, kite-flight
+│   ├── i18n/                 # Language provider, picker (top-right) and <T> for server pages
 │   ├── trip-form.tsx         # "Plan your trip" form and the itinerary (runs in the browser)
 │   ├── day-card.tsx          # One day of the itinerary
 │   ├── quote-button.tsx      # "Show me a quote" button, left (runs in the browser)
@@ -126,6 +127,7 @@ ai-app-starter/
 ├── lib/
 │   ├── model.ts              # GEMINI_MODEL: the one place the model ID lives
 │   ├── prompts.ts            # The trip planner's system prompt
+│   ├── i18n/                 # 27 languages: languages.ts, loaders.ts, messages/<code>.ts
 │   ├── itinerary.ts          # Zod schemas: TripRequest (form) and Itinerary (AI reply)
 │   └── gemini-errors.ts      # Friendly messages for key and model problems
 ├── data/                     # Reference data: quotes now; travel times and seasons (from M1)
@@ -142,6 +144,12 @@ ai-app-starter/
 ```
 
 **Already installed for later milestones:** the [Vercel AI SDK](https://ai-sdk.dev) (`ai`, `@ai-sdk/google`) for model calls, and [Zod](https://zod.dev) for checking that data has the shape we expect.
+
+## Languages
+
+A menu in the top-right corner switches the site between 27 languages (English by default). Every text lives in `lib/i18n/messages/en.ts`; each other language is one file with the same keys, loaded only when someone picks it. Gemini also writes the trip plan and quote notes in the chosen language. The translations were written by AI, so ask a native speaker to check any language you rely on.
+
+**To add a language:** add it to `lib/i18n/languages.ts`, copy `messages/en.ts` to `messages/<code>.ts` and translate the values (keep every `{placeholder}`), then add a line to `lib/i18n/loaders.ts`. The build fails until all three are done.
 
 ## Commands
 

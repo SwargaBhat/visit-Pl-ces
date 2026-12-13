@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { DayCard } from "@/components/day-card";
+import { useT } from "@/components/i18n/language-provider";
 import {
   CURRENCIES,
   Itinerary,
@@ -12,7 +13,7 @@ import {
   type Currency,
 } from "@/lib/itinerary";
 
-type Field = keyof TripRequest;
+type Field = Exclude<keyof TripRequest, "language">;
 type FieldErrors = Partial<Record<Field, string[]>>;
 
 type Result =
@@ -44,6 +45,13 @@ export function TripForm() {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [result, setResult] = useState<Result>({ status: "idle" });
+  const { t, tMaybe, lang } = useT();
+
+  // Month names in the chosen language; the value sent to the server stays English.
+  const monthName = (index: number) =>
+    new Intl.DateTimeFormat(lang, { month: "long" }).format(
+      new Date(2026, index, 1),
+    );
 
   function update(field: Field, value: string) {
     setValues((v) => ({ ...v, [field]: value }));
@@ -57,6 +65,7 @@ export function TripForm() {
       ...values,
       days: toNumber(values.days),
       budget: toNumber(values.budget),
+      language: lang,
     });
     if (!parsed.success) {
       setErrors(z.flattenError(parsed.error).fieldErrors);
@@ -76,7 +85,7 @@ export function TripForm() {
         if (data.fieldErrors) setErrors(data.fieldErrors);
         setResult({
           status: "error",
-          message: data.error ?? "Something went wrong. Try again.",
+          message: data.error ?? "common.error",
         });
         return;
       }
@@ -84,7 +93,7 @@ export function TripForm() {
       if (!itinerary.success) {
         setResult({
           status: "error",
-          message: "Couldn't read the plan. Please try again.",
+          message: "trip.readError",
         });
         return;
       }
@@ -96,7 +105,7 @@ export function TripForm() {
     } catch {
       setResult({
         status: "error",
-        message: "Couldn't reach the server. Is it running?",
+        message: "common.offline",
       });
     }
   }
@@ -109,7 +118,7 @@ export function TripForm() {
         id="plan-heading"
         className="text-center text-2xl font-semibold text-white"
       >
-        Plan your trip
+        {t("trip.heading")}
       </h2>
 
       <form
@@ -119,21 +128,21 @@ export function TripForm() {
       >
         <TextField
           id="startCity"
-          label="Starting city"
+          label={t("trip.startCity")}
           value={values.startCity}
           onChange={update}
           errors={errors.startCity}
         />
         <TextField
           id="region"
-          label="Region or cities"
+          label={t("trip.region")}
           placeholder="Rajasthan"
           value={values.region}
           onChange={update}
           errors={errors.region}
         />
 
-        <FieldShell id="month" label="Month" errors={errors.month}>
+        <FieldShell id="month" label={t("trip.month")} errors={errors.month}>
           <select
             id="month"
             value={values.month}
@@ -142,10 +151,10 @@ export function TripForm() {
             aria-describedby={errors.month ? "month-error" : undefined}
             className={inputClass}
           >
-            <option value="">Choose a month</option>
-            {MONTHS.map((m) => (
+            <option value="">{t("trip.monthPlaceholder")}</option>
+            {MONTHS.map((m, i) => (
               <option key={m} value={m}>
-                {m}
+                {monthName(i)}
               </option>
             ))}
           </select>
@@ -153,7 +162,7 @@ export function TripForm() {
 
         <TextField
           id="days"
-          label={`Days (1–${MAX_DAYS})`}
+          label={t("trip.days", { max: MAX_DAYS })}
           placeholder="7"
           inputMode="numeric"
           value={values.days}
@@ -163,15 +172,19 @@ export function TripForm() {
 
         <TextField
           id="travelers"
-          label="Travelers"
-          placeholder="2 adults, 1 senior"
+          label={t("trip.travelers")}
+          placeholder={t("trip.travelersPlaceholder")}
           value={values.travelers}
           onChange={update}
           errors={errors.travelers}
           wide
         />
 
-        <FieldShell id="currency" label="Currency" errors={errors.currency}>
+        <FieldShell
+          id="currency"
+          label={t("trip.currency")}
+          errors={errors.currency}
+        >
           <select
             id="currency"
             value={values.currency}
@@ -188,7 +201,9 @@ export function TripForm() {
 
         <TextField
           id="budget"
-          label={`Total budget (${values.currency === "INR" ? "₹" : "$"})`}
+          label={t("trip.budget", {
+            symbol: values.currency === "INR" ? "₹" : "$",
+          })}
           placeholder={values.currency === "INR" ? "150000" : "1800"}
           inputMode="numeric"
           value={values.budget}
@@ -198,8 +213,8 @@ export function TripForm() {
 
         <TextField
           id="interests"
-          label="Interests"
-          placeholder="Forts, food"
+          label={t("trip.interests")}
+          placeholder={t("trip.interestsPlaceholder")}
           value={values.interests}
           onChange={update}
           errors={errors.interests}
@@ -212,7 +227,7 @@ export function TripForm() {
             disabled={loading}
             className="w-full rounded-full bg-amber-300 px-6 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200 disabled:cursor-wait disabled:opacity-70"
           >
-            {loading ? "Planning your trip…" : "🗺️ Plan my trip"}
+            {loading ? t("trip.loading") : t("trip.submit")}
           </button>
         </div>
       </form>
@@ -220,7 +235,7 @@ export function TripForm() {
       <div aria-live="polite" className="mt-6">
         {result.status === "error" && (
           <p className="rounded-xl border border-rose-300/30 bg-rose-950/50 p-4 text-sm text-rose-100 backdrop-blur-sm">
-            {result.message}
+            {tMaybe(result.message)}
           </p>
         )}
         {result.status === "done" && (
@@ -241,6 +256,7 @@ function ItineraryView({
   itinerary: Itinerary;
   currency: Currency;
 }) {
+  const { t } = useT();
   return (
     <div className="space-y-4">
       <div className="text-center">
@@ -256,7 +272,7 @@ function ItineraryView({
 
       {itinerary.tips.length > 0 && (
         <div className="rounded-xl border border-white/15 bg-slate-950/40 p-5 backdrop-blur-sm">
-          <h3 className="font-semibold text-white">💡 Tips</h3>
+          <h3 className="font-semibold text-white">{t("trip.tips")}</h3>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-white/85">
             {itinerary.tips.map((tip) => (
               <li key={tip}>{tip}</li>
@@ -266,7 +282,7 @@ function ItineraryView({
       )}
 
       <p className="text-center text-xs text-white/50">
-        Travel times, seasons and costs are AI estimates. Check before you book.
+        {t("trip.disclaimer")}
       </p>
     </div>
   );
@@ -288,6 +304,7 @@ function FieldShell({
   wide?: boolean;
   children: React.ReactNode;
 }) {
+  const { tMaybe } = useT();
   return (
     <div className={wide ? "sm:col-span-2" : undefined}>
       <label
@@ -299,7 +316,7 @@ function FieldShell({
       {children}
       {errors?.[0] && (
         <p id={`${id}-error`} className="mt-1 text-xs text-rose-300">
-          {errors[0]}
+          {tMaybe(errors[0], { field: label, max: MAX_DAYS })}
         </p>
       )}
     </div>

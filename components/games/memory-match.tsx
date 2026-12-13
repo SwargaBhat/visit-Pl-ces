@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language-provider";
 import { useEffect, useRef, useState } from "react";
 import { secondaryButton, statusText } from "./styles";
 
@@ -25,6 +26,7 @@ function shuffledDeck(): Card[] {
  * so the shuffle always happens in the browser (no server mismatch).
  */
 export function MemoryMatch() {
+  const { t } = useT();
   const [cards, setCards] = useState(shuffledDeck);
   const [open, setOpen] = useState<number[]>([]); // indexes face up this turn
   const [moves, setMoves] = useState(0);
@@ -67,7 +69,7 @@ export function MemoryMatch() {
   return (
     <div className="flex flex-col items-center gap-4">
       <p className={statusText} aria-live="polite">
-        {won ? `🎉 You won in ${moves} moves!` : `Moves: ${moves}`}
+        {won ? t("memory.won", { moves }) : t("memory.moves", { moves })}
       </p>
       <div className="grid grid-cols-4 gap-2">
         {cards.map((card, i) => {
@@ -92,7 +94,7 @@ export function MemoryMatch() {
         })}
       </div>
       <button type="button" onClick={restart} className={secondaryButton}>
-        New game
+        {t("game.newGame")}
       </button>
     </div>
   );

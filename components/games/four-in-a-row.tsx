@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language-provider";
 import { useState } from "react";
 import { secondaryButton, statusText } from "./styles";
 
@@ -80,6 +81,7 @@ function computerColumn(board: Board): number {
 
 /** Four in a row: you are amber, the computer is blue. */
 export function FourInARow() {
+  const { t } = useT();
   const [board, setBoard] = useState<Board>(EMPTY);
 
   const line = winningLine(board);
@@ -100,12 +102,12 @@ export function FourInARow() {
 
   const message =
     winner === "you"
-      ? "🎉 You win!"
+      ? t("game.youWin")
       : winner === "cpu"
-        ? "🤖 The computer wins."
+        ? t("game.cpuWins")
         : full
-          ? "🤝 It's a draw."
-          : "Your turn: pick a column to drop an 🟡.";
+          ? t("game.draw")
+          : t("four.turn");
 
   return (
     <div className="flex flex-col items-center gap-4">
@@ -146,7 +148,7 @@ export function FourInARow() {
         onClick={() => setBoard(EMPTY)}
         className={secondaryButton}
       >
-        New game
+        {t("game.newGame")}
       </button>
     </div>
   );

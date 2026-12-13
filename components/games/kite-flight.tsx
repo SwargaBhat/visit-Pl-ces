@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language-provider";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { statusText } from "./styles";
 
@@ -148,10 +149,18 @@ function drawScene(
   ctx.restore();
 }
 
+type CanvasLabels = {
+  tapToFly: string;
+  howTo: string;
+  gameOver: string;
+  retry: string;
+};
+
 function drawText(
   ctx: CanvasRenderingContext2D,
   score: number,
   status: Status,
+  labels: CanvasLabels,
 ) {
   ctx.textAlign = "center";
   ctx.fillStyle = "white";
@@ -163,15 +172,13 @@ function drawText(
     ctx.fillStyle = "white";
     ctx.font = "bold 20px system-ui, sans-serif";
     ctx.fillText(
-      status === "ready" ? "Tap to fly" : "Game over",
+      status === "ready" ? labels.tapToFly : labels.gameOver,
       W / 2,
       H / 2 - 12,
     );
     ctx.font = "14px system-ui, sans-serif";
     ctx.fillText(
-      status === "ready"
-        ? "Space, click or tap to lift the kite"
-        : "Tap to try again",
+      status === "ready" ? labels.howTo : labels.retry,
       W / 2,
       H / 2 + 14,
     );
@@ -183,6 +190,7 @@ function drawText(
  * elsewhere on the page never moves the kite.
  */
 export function KiteFlight() {
+  const { t } = useT();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const game = useRef({
     status: "ready" as Status,
@@ -195,6 +203,22 @@ export function KiteFlight() {
   const [score, setScore] = useState(0);
   const [best, setBest] = useState(0);
   const [status, setStatus] = useState<Status>("ready");
+  const labels = useRef<CanvasLabels>({
+    tapToFly: "",
+    howTo: "",
+    gameOver: "",
+    retry: "",
+  });
+
+  // Keep the canvas text in the current language
+  useEffect(() => {
+    labels.current = {
+      tapToFly: t("kite.tapToFly"),
+      howTo: t("kite.howTo"),
+      gameOver: t("kite.gameOver"),
+      retry: t("kite.retry"),
+    };
+  }, [t]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -266,7 +290,7 @@ export function KiteFlight() {
       }
 
       drawScene(ctx!, g.y, g.vy, g.obstacles, time);
-      drawText(ctx!, g.score, g.status);
+      drawText(ctx!, g.score, g.status, labels.current);
       frame = requestAnimationFrame(loop);
     }
 
@@ -306,10 +330,10 @@ export function KiteFlight() {
     <div className="flex flex-col items-center gap-4">
       <p className={statusText} aria-live="polite">
         {status === "over"
-          ? `💥 Score ${score} · Best ${best}`
+          ? t("kite.result", { score, best })
           : status === "ready"
-            ? "Click the sky, then press Space or tap to fly."
-            : `Score ${score}`}
+            ? t("kite.ready")
+            : t("game.score", { score })}
       </p>
       <div
         tabIndex={0}

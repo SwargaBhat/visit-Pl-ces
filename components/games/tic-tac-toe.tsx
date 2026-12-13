@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language-provider";
 import { useState } from "react";
 import { secondaryButton, statusText } from "./styles";
 
@@ -49,6 +50,7 @@ const EMPTY: Cell[] = Array(9).fill(null);
 
 /** Tic-tac-toe: you are X, the computer is O and replies straight away. */
 export function TicTacToe() {
+  const { t } = useT();
   const [board, setBoard] = useState<Cell[]>(EMPTY);
 
   const win = winnerOf(board);
@@ -67,11 +69,11 @@ export function TicTacToe() {
 
   const message = win
     ? win.player === "X"
-      ? "🎉 You win!"
-      : "🤖 The computer wins."
+      ? t("game.youWin")
+      : t("game.cpuWins")
     : full
-      ? "🤝 It's a draw."
-      : "Your turn: you're X.";
+      ? t("game.draw")
+      : t("ttt.turn");
 
   return (
     <div className="flex flex-col items-center gap-4">
@@ -101,7 +103,7 @@ export function TicTacToe() {
         onClick={() => setBoard(EMPTY)}
         className={secondaryButton}
       >
-        New game
+        {t("game.newGame")}
       </button>
     </div>
   );

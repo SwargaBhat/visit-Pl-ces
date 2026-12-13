@@ -1,12 +1,13 @@
 "use client";
 
+import { useT } from "@/components/i18n/language-provider";
 import { useState } from "react";
 import { primaryButton, secondaryButton, statusText } from "./styles";
 
 const CHOICES = [
-  { id: "rock", icon: "✊", label: "Rock", beats: "scissors" },
-  { id: "paper", icon: "✋", label: "Paper", beats: "rock" },
-  { id: "scissors", icon: "✌️", label: "Scissors", beats: "paper" },
+  { id: "rock", icon: "✊", label: "rps.rock", beats: "scissors" },
+  { id: "paper", icon: "✋", label: "rps.paper", beats: "rock" },
+  { id: "scissors", icon: "✌️", label: "rps.scissors", beats: "paper" },
 ] as const;
 
 type Choice = (typeof CHOICES)[number];
@@ -20,6 +21,7 @@ function randomChoice(): Choice {
 
 /** Rock, paper, scissors against a random computer, with a running score. */
 export function RockPaperScissors() {
+  const { t } = useT();
   const [round, setRound] = useState<Round | null>(null);
   const [score, setScore] = useState(NO_SCORE);
 
@@ -36,14 +38,18 @@ export function RockPaperScissors() {
   }
 
   const message = !round
-    ? "Pick one to play."
-    : `You: ${round.you.icon} · Computer: ${round.computer.icon} · ${
-        round.result === "win"
-          ? "🎉 You win!"
-          : round.result === "lose"
-            ? "🤖 Computer wins."
-            : "🤝 Draw."
-      }`;
+    ? t("rps.pick")
+    : t("rps.result", {
+        you: round.you.icon,
+        cpu: round.computer.icon,
+        result: t(
+          round.result === "win"
+            ? "game.youWin"
+            : round.result === "lose"
+              ? "game.cpuWins"
+              : "game.draw",
+        ),
+      });
 
   return (
     <div className="flex flex-col items-center gap-4">
@@ -58,12 +64,16 @@ export function RockPaperScissors() {
             onClick={() => play(c)}
             className={`${primaryButton} text-base`}
           >
-            {c.icon} {c.label}
+            {c.icon} {t(c.label)}
           </button>
         ))}
       </div>
       <p className="text-sm text-white/70">
-        Wins {score.win} · Losses {score.lose} · Draws {score.draw}
+        {t("rps.score", {
+          wins: score.win,
+          losses: score.lose,
+          draws: score.draw,
+        })}
       </p>
       <button
         type="button"
@@ -73,7 +83,7 @@ export function RockPaperScissors() {
         }}
         className={secondaryButton}
       >
-        Reset score
+        {t("rps.reset")}
       </button>
     </div>
   );

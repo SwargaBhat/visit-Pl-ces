@@ -1,11 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "@/components/i18n/language-provider";
 
 type QuoteState =
   | { status: "idle" }
   | { status: "loading" }
-  | { status: "done"; quote: string; author: string; note: string; model: string }
+  | {
+      status: "done";
+      quote: string;
+      author: string;
+      note: string;
+      model: string;
+    }
   | { status: "error"; message: string };
 
 /**
@@ -15,11 +22,16 @@ type QuoteState =
  */
 export function QuoteButton() {
   const [state, setState] = useState<QuoteState>({ status: "idle" });
+  const { t, tMaybe, lang } = useT();
 
   async function showQuote() {
     setState({ status: "loading" });
     try {
-      const res = await fetch("/api/quote", { method: "POST" });
+      const res = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ language: lang }),
+      });
       const data = await res.json();
       if (
         !res.ok ||
@@ -29,7 +41,7 @@ export function QuoteButton() {
       ) {
         setState({
           status: "error",
-          message: data.error ?? "Something went wrong. Try again.",
+          message: data.error ?? "common.error",
         });
         return;
       }
@@ -43,7 +55,7 @@ export function QuoteButton() {
     } catch {
       setState({
         status: "error",
-        message: "Couldn't reach the server. Is it running?",
+        message: "common.offline",
       });
     }
   }
@@ -56,7 +68,7 @@ export function QuoteButton() {
         disabled={state.status === "loading"}
         className="rounded-full bg-amber-300 px-6 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200 disabled:cursor-wait disabled:opacity-70"
       >
-        {state.status === "loading" ? "Thinking…" : "💬 Show me a quote"}
+        {state.status === "loading" ? t("common.thinking") : t("quote.button")}
       </button>
 
       <div aria-live="polite" className="w-full">
@@ -65,16 +77,21 @@ export function QuoteButton() {
             <blockquote className="text-white/90 italic">
               “{state.quote}”
             </blockquote>
-            <p className="mt-1 text-sm text-white/70">— {state.author}</p>
+            <p className="mt-1 text-sm text-white/70">
+              — {state.author}{" "}
+              <span className="text-xs text-white/40">
+                {t("page.inEnglish")}
+              </span>
+            </p>
             <p className="mt-3 text-sm text-amber-200/90">✨ {state.note}</p>
             <figcaption className="mt-2 text-xs text-emerald-300">
-              ✓ Gemini is connected · {state.model}
+              {t("quote.connected")} · {state.model}
             </figcaption>
           </figure>
         )}
         {state.status === "error" && (
           <p className="rounded-xl border border-rose-300/30 bg-rose-950/50 p-4 text-left text-sm text-rose-100 backdrop-blur-sm">
-            {state.message}
+            {tMaybe(state.message)}
           </p>
         )}
       </div>

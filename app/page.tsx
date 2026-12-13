@@ -1,4 +1,6 @@
 import { GamesSection } from "@/components/games/games-section";
+import { LanguagePicker } from "@/components/i18n/language-picker";
+import { T } from "@/components/i18n/t";
 import { JokeButton } from "@/components/joke-button";
 import { QuoteButton } from "@/components/quote-button";
 import { Rangoli } from "@/components/rangoli";
@@ -12,6 +14,15 @@ type ChangelogEntry = {
 
 // Newest first. Add an entry here each time you finish a milestone.
 const changelog: ChangelogEntry[] = [
+  {
+    milestone: "Extra",
+    title: "27 languages",
+    changes: [
+      "Language menu in the top-right corner, English by default, remembered between visits",
+      "Page, trip form, day cards and all 7 games translated; Gemini writes plans and quote notes in the chosen language",
+      "Jokes, quotes and this changelog stay in English",
+    ],
+  },
   {
     milestone: "Extra",
     title: "Mini games",
@@ -54,20 +65,25 @@ export default function Home() {
         <Rangoli className="absolute -right-20 -top-20 w-52 opacity-15 sm:-right-28 sm:-top-28 sm:w-80" />
       </div>
 
+      {/* Language menu, top-right corner */}
+      <div className="absolute right-4 top-4 z-10">
+        <LanguagePicker />
+      </div>
+
       <div className="relative w-full max-w-xl text-center">
         <GamesSection />
 
         <p className="text-sm font-medium uppercase tracking-widest text-amber-300">
-          AI Developers Workshop
+          <T k="page.workshop" />
         </p>
         <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
-          India Trip Planner
+          <T k="page.title" />
         </h1>
         <p className="mt-4 text-lg text-white/75">
-          A multi-agent assistant that plans realistic trips across India.
+          <T k="page.tagline" />
         </p>
         <p className="mt-10 inline-block rounded-full border border-white/25 bg-white/10 px-5 py-2 text-sm backdrop-blur-sm">
-          ✨ Now planning trips: try the form below
+          <T k="page.badge" />
         </p>
 
         {/* Quote on the left, joke on the right (stacked on narrow screens) */}
@@ -83,7 +99,10 @@ export default function Home() {
             id="changelog"
             className="text-sm font-medium uppercase tracking-widest text-white/60"
           >
-            Changelog
+            <T k="page.changelog" />{" "}
+            <span className="normal-case tracking-normal">
+              <T k="page.inEnglish" />
+            </span>
           </h2>
           <ol className="mt-4 space-y-4">
             {changelog.map((entry) => (

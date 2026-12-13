@@ -21,4 +21,5 @@ All required details are provided in the request; do not ask questions; plan dir
 Plan exactly the number of days requested. Day 1 starts in the starting city and includes the travel from there.
 Give every cost as an estimated range in the requested currency, per day for the whole group.
 Travel hours and season advice are your best estimates; say so in the tips.
-If you are unsure about something, say so in the tips rather than guessing.`;
+If you are unsure about something, say so in the tips rather than guessing.
+Write every text value in the requested language. Keep place names recognisable, and keep the JSON keys in English.`;

@@ -1,6 +1,7 @@
 import { google } from "@ai-sdk/google";
 import { NoObjectGeneratedError, generateObject } from "ai";
 import { z } from "zod";
+import { englishNameOf } from "@/lib/i18n/languages";
 import { Itinerary, TripRequest } from "@/lib/itinerary";
 import {
   MISSING_KEY_MESSAGE,
@@ -59,6 +60,7 @@ export async function POST(request: Request) {
     `- Total budget: ${trip.budget} ${trip.currency}`,
     `- Interests: ${trip.interests}`,
     `- Currency for all costs: ${trip.currency}`,
+    `- Language for all text: ${englishNameOf(trip.language)}`,
   ].join("\n");
 
   try {

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { LanguageCodeSchema } from "@/lib/i18n/languages";
 
 /**
  * Shapes for the trip planner. No secrets, so both the form (browser) and
@@ -25,30 +26,28 @@ export type Currency = (typeof CURRENCIES)[number];
 
 export const MAX_DAYS = 14;
 
-const text = (label: string, max: number) =>
-  z
-    .string()
-    .trim()
-    .min(1, `${label} is required`)
-    .max(max, `${label} must be ${max} characters or fewer`);
+// Error messages are keys from lib/i18n/messages/en.ts; the form translates them.
+const text = (max: number) =>
+  z.string().trim().min(1, "err.required").max(max, "err.tooLong");
 
 /** What the trip form sends. Checked in the browser and again on the server. */
 export const TripRequest = z.object({
-  startCity: text("Starting city", 100),
-  region: text("Region or cities", 100),
-  month: z.enum(MONTHS, { error: "Pick a month" }),
+  startCity: text(100),
+  region: text(100),
+  month: z.enum(MONTHS, { error: "err.month" }),
   days: z
-    .number({ error: "Enter the number of days" })
-    .int("Days must be a whole number")
-    .min(1, "Trips are at least 1 day")
-    .max(MAX_DAYS, `Trips are at most ${MAX_DAYS} days`),
-  travelers: text("Travelers", 200),
-  currency: z.enum(CURRENCIES, { error: "Pick USD or INR" }),
+    .number({ error: "err.daysNumber" })
+    .int("err.daysWhole")
+    .min(1, "err.daysMin")
+    .max(MAX_DAYS, "err.daysMax"),
+  travelers: text(200),
+  currency: z.enum(CURRENCIES, { error: "err.currency" }),
   budget: z
-    .number({ error: "Enter a budget" })
-    .int("Budget must be a whole number")
-    .positive("Budget must be more than 0"),
-  interests: text("Interests", 200),
+    .number({ error: "err.budgetNumber" })
+    .int("err.budgetWhole")
+    .positive("err.budgetPositive"),
+  interests: text(200),
+  language: LanguageCodeSchema.default("en"), // the language Gemini writes in
 });
 export type TripRequest = z.infer<typeof TripRequest>;
 
@@ -82,6 +81,8 @@ export const Itinerary = z.object({
   tripTitle: z.string(),
   summary: z.string().describe("Two or three sentences"),
   days: z.array(ItineraryDay).min(1),
-  tips: z.array(z.string()).describe("Practical tips, including what is estimated"),
+  tips: z
+    .array(z.string())
+    .describe("Practical tips, including what is estimated"),
 });
 export type Itinerary = z.infer<typeof Itinerary>;

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language-provider";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { primaryButton, secondaryButton, statusText } from "./styles";
 
@@ -75,6 +76,7 @@ function draw(canvas: HTMLCanvasElement, snake: Point[], food: Point) {
  * on the page never moves the snake.
  */
 export function Snake() {
+  const { t } = useT();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const areaRef = useRef<HTMLDivElement>(null);
   const snake = useRef<Point[]>(START_SNAKE);
@@ -162,10 +164,10 @@ export function Snake() {
 
   const message =
     status === "over"
-      ? `💥 Game over · Score ${score}`
+      ? t("game.over", { score })
       : status === "ready"
-        ? "Press Start, then use the arrow keys or WASD."
-        : `Score ${score}`;
+        ? t("snake.ready")
+        : t("game.score", { score });
 
   return (
     <div className="flex flex-col items-center gap-4">
@@ -188,7 +190,7 @@ export function Snake() {
 
       {status !== "running" && (
         <button type="button" onClick={start} className={primaryButton}>
-          {status === "over" ? "Play again" : "Start"}
+          {status === "over" ? t("game.playAgain") : t("game.start")}
         </button>
       )}
 
