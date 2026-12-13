@@ -16,6 +16,15 @@ type ChangelogEntry = {
 const changelog: ChangelogEntry[] = [
   {
     milestone: "Extra",
+    title: "Trip chat",
+    changes: [
+      "\"Ask about your trip\" chat next to the itinerary (below it on phones)",
+      "Answers stream in word by word, know your plan, and follow the language menu",
+      "Stop button, and a fresh chat for every new plan",
+    ],
+  },
+  {
+    milestone: "Extra",
     title: "Trips anywhere in the world",
     changes: [
       "Now called World Trip Planner: type any destination, such as Japan, Lisbon or the Swiss Alps",
@@ -66,7 +75,7 @@ const changelog: ChangelogEntry[] = [
 
 export default function Home() {
   return (
-    <main className="bg-palace-night relative flex flex-1 items-center justify-center overflow-hidden px-6 py-24 text-white">
+    <main className="bg-palace-night relative flex flex-1 items-center justify-center overflow-clip px-6 py-24 text-white">
       {/* Decorative rangoli art, behind everything */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <Rangoli className="absolute bottom-0 left-1/2 w-[150vmin] max-w-none -translate-x-1/2 translate-y-1/2 opacity-20 sm:w-[100vmin]" />

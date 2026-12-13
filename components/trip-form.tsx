@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { z } from "zod";
 import { DayCard, currencySymbol } from "@/components/day-card";
 import { useT } from "@/components/i18n/language-provider";
+import { TripChat } from "@/components/trip-chat";
 import {
   CURRENCIES,
   Itinerary,
@@ -19,7 +20,13 @@ type FieldErrors = Partial<Record<Field, string[]>>;
 type Result =
   | { status: "idle" }
   | { status: "loading" }
-  | { status: "done"; itinerary: Itinerary; currency: Currency }
+  | {
+      status: "done";
+      itinerary: Itinerary;
+      currency: Currency;
+      trip: TripRequest; // what the plan was made from, for the chat
+      planId: number;
+    }
   | { status: "error"; message: string };
 
 const initialValues: Record<Field, string> = {
@@ -51,6 +58,7 @@ export function TripForm() {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [result, setResult] = useState<Result>({ status: "idle" });
+  const planCount = useRef(0); // each new plan gets a fresh chat
   const { t, tMaybe, lang } = useT();
 
   // Month names in the chosen language; the value sent to the server stays English.
@@ -107,6 +115,8 @@ export function TripForm() {
         status: "done",
         itinerary: itinerary.data,
         currency: parsed.data.currency,
+        trip: parsed.data,
+        planId: ++planCount.current,
       });
     } catch {
       setResult({
@@ -244,13 +254,24 @@ export function TripForm() {
             {tMaybe(result.message)}
           </p>
         )}
-        {result.status === "done" && (
+      </div>
+
+      {result.status === "done" && (
+        // On wide screens the results grow past the page column: plan on
+        // the left, chat on the right. On phones the chat sits underneath.
+        <div className="grid items-start gap-6 lg:relative lg:left-1/2 lg:w-[min(72rem,calc(100vw-3rem))] lg:-translate-x-1/2 lg:grid-cols-[minmax(0,1fr)_24rem]">
           <ItineraryView
             itinerary={result.itinerary}
             currency={result.currency}
           />
-        )}
-      </div>
+          {/* A new plan id means a new chat. */}
+          <TripChat
+            key={result.planId}
+            trip={result.trip}
+            itinerary={result.itinerary}
+          />
+        </div>
+      )}
     </section>
   );
 }

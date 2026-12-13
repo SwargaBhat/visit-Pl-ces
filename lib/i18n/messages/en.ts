@@ -57,6 +57,18 @@ const en = {
   "day.estimate": "(estimate)",
   "day.costNote": "(estimate for the group)",
 
+  // Follow-up chat
+  "chat.heading": "Ask about your trip",
+  "chat.intro":
+    "Ask follow-up questions about this plan, like what to pack or where to eat.",
+  "chat.placeholder": "Type your question…",
+  "chat.send": "Send",
+  "chat.stop": "Stop",
+  "chat.you": "You",
+  "chat.planner": "Planner",
+  "chat.typing": "Planner is typing…",
+  "chat.error": "Couldn't get an answer. Please try again.",
+
   // Form errors
   "err.required": "{field} is required",
   "err.tooLong": "{field} is too long",
